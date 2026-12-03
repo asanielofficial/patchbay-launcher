@@ -108,8 +108,8 @@ GitHub allows 60 requests an hour from one address. When they run out, the launc
 - **Report a problem** (bottom bar): opens a new issue on GitHub with the system information filled in. Add what happened and what should have happened.
 - **Bitwig warning:** before "Start Patchbay" the launcher checks that Patchbay supports your Bitwig. If not, it shows the supported versions and asks: Cancel or Start anyway.
 - **Window:** the first time it fits the screen, then it opens where and as big as it was when you closed it.
-- **Connection lamp** (under the list in Mods, Devices, Themes and Sources): **Online** (orange), GitHub answers; **Offline** (grey), no internet, the launcher shows the lists it kept; **GitHub limit** (red), GitHub holds requests back (60 an hour), the tooltip says when they come back. A click checks the connection at once and doesn't use up the limit.
-- **Thin line** (under the connection lamp and ON / OFF): while a list loads an orange piece runs along it; when you install several mods or devices it fills as far as it got, with the count beside it (for example 3 / 8).
+- **Connection lamp** (under the list in Mods, Devices, Themes and Sources): **Online** (highlight colour), GitHub answers; **Offline** (grey), no internet, the launcher shows the lists it kept; **GitHub limit** (red), GitHub holds requests back (60 an hour), the tooltip says when they come back. A click checks the connection at once and doesn't use up the limit.
+- **Progress bar** (under the connection lamp and ON / OFF): while a list loads a block of colour runs along it; when you install several mods or devices it fills as far as it got, with the count beside it (for example 3 / 8).
 
 ## When something doesn't add up
 

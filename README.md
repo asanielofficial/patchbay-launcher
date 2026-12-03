@@ -2,6 +2,8 @@
 
 # Patchbay Launcher
 
+> This is a fork of [arius77R/patchbay-launcher](https://github.com/arius77R/patchbay-launcher) with the [Classic Look](https://github.com/asanielofficial/Classic-Look) theming. It updates itself from this fork's releases. The screenshots below show the original look.
+
 A small desktop app for macOS, Windows and Linux that installs, updates and starts [Patchbay](https://github.com/shaboogen-dev/Patchbay), the mod loader for Bitwig Studio, without Terminal or a console window. It also downloads and updates mods, devices and themes from GitHub.
 
 > **Unofficial, made and supported by [Marius R (arius77R)](https://github.com/arius77R).** Patchbay Launcher is a separate project from Patchbay: it is not made by the authors of Patchbay, the mods or the devices it downloads, nor by Bitwig GmbH. **Questions and problems with the launcher go to this repository's [Issues](../../issues)**, not to Patchbay. Bitwig and Bitwig Studio are trademarks of Bitwig GmbH.
@@ -44,7 +46,7 @@ Windows Security (Defender) may wrongly flag the launcher or Patchbay: neither i
 - **Sources:** built-in and your own GitHub repositories for Patchbay, mods, devices and themes; switch them on and off, add, edit, remove. **Source list** finds repositories by topic (`patchbay-mod`, `patchbay-devices`, `patchbay-themes`), **Recommended** shows the list in [arius77R/bitwig-mods-list](https://github.com/arius77R/bitwig-mods-list).
 - **Updates itself:** shows when a new Patchbay Launcher release is out and installs it with one click (from 0.9.3 on).
 - **Connection lamp and progress:** a lamp on the bottom bar shows whether GitHub answers, is offline or holds requests back (with the time they come back); a thin line under it shows loading and how far an install got.
-- **Look:** a dark graphite look with one orange accent, and a light one (sun and moon on the bottom bar).
+- **Look:** [Classic Look](https://github.com/asanielofficial/Classic-Look). Mode (light, dark), Theme (Windows Classic, Luna, Aero) and Color are separate settings, in the **Options** menu and under Settings; the sun and moon on the bottom bar switch the mode.
 - **Languages:** English, Deutsch, Français, Polski. Other system languages use English.
 - **Guide:** a Guide button on the bottom bar opens the guide in the app, offline. Read it here too: [Guide](docs/GUIDE.md).
 

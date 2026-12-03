@@ -108,8 +108,8 @@ GitHub autorise 60 requêtes par heure depuis une même adresse. Quand elles son
 - **Signaler un problème** (barre du bas) : ouvre un nouveau signalement sur GitHub avec les informations système déjà remplies. Ajoutez ce qui s'est passé et ce qui aurait dû se passer.
 - **Avertissement Bitwig :** avant « Lancer Patchbay », le lanceur vérifie que Patchbay prend en charge votre Bitwig. Sinon, il montre les versions prises en charge et demande : Annuler ou Démarrer quand même.
 - **Fenêtre :** la première fois, elle s'adapte à l'écran, ensuite elle s'ouvre là où elle était, à la même taille qu'à la fermeture.
-- **Voyant de connexion** (sous la liste dans Mods, Appareils, Thèmes et Sources) : **Online** (orange), GitHub répond ; **Offline** (gris), pas d'internet, le lanceur montre les listes gardées ; **Limite GitHub** (rouge), GitHub retient les requêtes (60 par heure), l'info-bulle dit quand elles reviennent. Un clic vérifie la connexion tout de suite et n'use pas la limite.
-- **Fine ligne** (sous le voyant de connexion et ON / OFF) : pendant le chargement d'une liste, un segment orange la parcourt ; quand vous installez plusieurs mods ou appareils, elle se remplit, avec le compte à côté (par ex. 3 / 8).
+- **Voyant de connexion** (sous la liste dans Mods, Appareils, Thèmes et Sources) : **Online** (couleur d'accent), GitHub répond ; **Offline** (gris), pas d'internet, le lanceur montre les listes gardées ; **Limite GitHub** (rouge), GitHub retient les requêtes (60 par heure), l'info-bulle dit quand elles reviennent. Un clic vérifie la connexion tout de suite et n'use pas la limite.
+- **Barre de progression** (sous le voyant de connexion et ON / OFF) : pendant le chargement d'une liste, un segment coloré la parcourt ; quand vous installez plusieurs mods ou appareils, elle se remplit, avec le compte à côté (par ex. 3 / 8).
 
 ## Quand quelque chose ne va pas
 

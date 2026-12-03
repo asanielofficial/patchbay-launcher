@@ -219,17 +219,34 @@ final class SidePanel extends JPanel {
             });
         }
 
+        /** The icon's shape in one colour, so it reads on the selection. */
+        private void paintTinted(Graphics2D g, Icon icon, int x, int y, Color colour) {
+            java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(icon.getIconWidth() * 2, icon.getIconHeight() * 2,
+                java.awt.image.BufferedImage.TYPE_INT_ARGB);
+            Graphics2D t = img.createGraphics();
+            t.scale(2, 2);
+            icon.paintIcon(this, t, 0, 0);
+            t.setComposite(AlphaComposite.SrcIn);
+            t.setColor(colour);
+            t.fillRect(0, 0, icon.getIconWidth(), icon.getIconHeight());
+            t.dispose();
+            g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            g.drawImage(img, x, y, icon.getIconWidth(), icon.getIconHeight(), null);
+        }
+
         @Override protected void paintComponent(Graphics g) {
             Graphics2D g2 = (Graphics2D) g.create();
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
             boolean on = entry.key().equals(selected);
             if (on || over) {
-                g2.setColor(on ? Theme.CONTROL_HOVER : Theme.CONTROL);
-                g2.fillRoundRect(0, 1, getWidth(), getHeight() - 2, 8, 8);
+                g2.setColor(on ? Theme.SEL : Theme.HEAD);
+                g2.fillRect(0, 1, getWidth(), getHeight() - 2);
             }
             int iconX = folded() ? (getWidth() - entry.icon().getIconWidth()) / 2 : 8;
-            entry.icon().paintIcon(this, g2, iconX, (getHeight() - entry.icon().getIconHeight()) / 2);
+            int iconY = (getHeight() - entry.icon().getIconHeight()) / 2;
+            if (on) paintTinted(g2, entry.icon(), iconX, iconY, Theme.SEL_TEXT);
+            else entry.icon().paintIcon(this, g2, iconX, iconY);
             if (!folded()) {
                 g2.setFont(on ? Theme.bold(13f) : Theme.text(13f));
                 FontMetrics fm = g2.getFontMetrics();
@@ -237,10 +254,10 @@ final class SidePanel extends JPanel {
                 String count = String.valueOf(entry.count());
                 g2.setFont(Theme.mono(11f));
                 int countW = g2.getFontMetrics().stringWidth(count);
-                g2.setColor(Theme.MUTED);
+                g2.setColor(on ? Theme.SEL_TEXT : Theme.MUTED);
                 g2.drawString(count, getWidth() - 8 - countW, base);
                 g2.setFont(on ? Theme.bold(13f) : Theme.text(13f));
-                g2.setColor(Theme.TEXT);
+                g2.setColor(on ? Theme.SEL_TEXT : Theme.TEXT);
                 int room = getWidth() - 8 - countW - 8 - 36;
                 String label = entry.label();
                 while (label.length() > 1 && fm.stringWidth(label) > room) label = label.substring(0, label.length() - 2) + "…";

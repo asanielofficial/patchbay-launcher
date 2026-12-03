@@ -834,9 +834,9 @@ final class Sources {
         private JComponent onlineRow(Suggestion x, boolean markPicked, boolean markActive, boolean inFound) {
             boolean selected = key(x).equals(inFound ? pickedFound : pickedRecommended);
             JPanel row = new JPanel(new BorderLayout(12, 0));
-            row.setBackground(selected ? Theme.ACCENT_SEL : Theme.WELL);
+            row.setBackground(selected ? Theme.SEL : Theme.WELL);
             row.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Theme.HAIR),
-                selected ? BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 3, 0, 0, Theme.ACCENT), new EmptyBorder(8, 11, 8, 12))
+                selected ? BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 3, 0, 0, Theme.SEL), new EmptyBorder(8, 11, 8, 12))
                     : new EmptyBorder(8, 14, 8, 12)));
             row.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
             JPanel text = new JPanel();
@@ -859,6 +859,7 @@ final class Sources {
             row.addMouseListener(pick);
             for (Component c : text.getComponents()) c.addMouseListener(pick);
             for (Component c : top.getComponents()) c.addMouseListener(pick);
+            if (selected) onSelection(row);
             row.setMaximumSize(new Dimension(Integer.MAX_VALUE, row.getPreferredSize().height));
             return row;
         }
@@ -1015,10 +1016,10 @@ final class Sources {
         private JComponent sourceRow(Source s) {
             boolean selected = !idle && draft != null && s.id().equals(draft.id());
             JPanel row = new JPanel(new BorderLayout(12, 0));
-            row.setBackground(selected ? Theme.ACCENT_SEL : Theme.WELL);
+            row.setBackground(selected ? Theme.SEL : Theme.WELL);
             // the row being edited is marked like a selected list row: a darker fill and an orange edge on the left
             row.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Theme.HAIR),
-                selected ? BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 3, 0, 0, Theme.ACCENT), new EmptyBorder(8, 11, 8, 12))
+                selected ? BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 3, 0, 0, Theme.SEL), new EmptyBorder(8, 11, 8, 12))
                     : new EmptyBorder(8, 14, 8, 12)));
             Theme.Switch sw = new Theme.Switch(s.enabled(),
                 (s.enabled() ? PatchbayLauncher.t("Wyłącz ", "Turn off ") : PatchbayLauncher.t("Włącz ", "Turn on ")) + s.repo(),
@@ -1051,8 +1052,17 @@ final class Sources {
             right.setOpaque(false);
             right.add(edit);
             row.add(right, BorderLayout.EAST);
+            if (selected) onSelection(row);
             row.setMaximumSize(new Dimension(Integer.MAX_VALUE, row.getPreferredSize().height));
             return row;
+        }
+
+        /** The words of a selected row in the colour that reads on the selection; badges and buttons keep their own. */
+        private static void onSelection(Container row) {
+            for (Component c : row.getComponents()) {
+                if (c instanceof JLabel l && !l.isOpaque()) l.setForeground(Theme.SEL_TEXT);
+                else if (c instanceof JPanel p) onSelection(p);
+            }
         }
 
         /** A short result line ("Saved.", what Check found) in a framed box. */

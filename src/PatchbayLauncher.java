@@ -696,17 +696,102 @@ public final class PatchbayLauncher {
         next.show();
     }
 
-    /** Dark or light: kept in the settings; the window is built again in the new colours, like after a language change. */
-    private void appearanceChosen(boolean light) {
+    /** Theme, Mode or Color: kept in the settings; the window is built again in the new look, like after a language change. */
+    private void applyLook(String theme, boolean dark, String colour) {
         if (busy) {
             JOptionPane.showMessageDialog(frame, t("Poczekaj, aż Launcher skończy bieżące zadanie.", "Wait until the launcher finishes what it is doing."),
                 "Patchbay Launcher", JOptionPane.INFORMATION_MESSAGE);
             return;
         }
-        I18n.remember("appearance", light ? "light" : "dark");
-        Theme.palette(light);
+        Theme.choose(theme, dark, colour);
+        Theme.palette();
         Theme.install();
         rebuild();
+    }
+
+    /** Options: Theme and Color, Dark Mode and Preferences (the settings page). Choices here apply at once. */
+    private JMenuBar menuBar() {
+        JMenu options = new JMenu(t("Opcje", "Options"));
+        JMenu themes = new JMenu(t("Motyw", "Theme"));
+        for (ClassicLook.Choice c : ClassicLook.themes()) {
+            JRadioButtonMenuItem item = new JRadioButtonMenuItem(c.name(), c.id().equals(Theme.themeChoice()));
+            item.addActionListener(e -> applyLook(c.id(), Theme.darkChosen(), Theme.colourChoice()));
+            themes.add(item);
+        }
+        JMenu colours = new JMenu(t("Kolor", "Color"));
+        for (ClassicLook.Choice c : ClassicLook.colours()) {
+            JRadioButtonMenuItem item = new JRadioButtonMenuItem(c.name(), c.id().equals(Theme.colourChoice()));
+            item.addActionListener(e -> applyLook(Theme.themeChoice(), Theme.darkChosen(), c.id()));
+            colours.add(item);
+        }
+        JCheckBoxMenuItem dark = new JCheckBoxMenuItem(t("Tryb ciemny", "Dark Mode"), Theme.darkChosen());
+        dark.addActionListener(e -> applyLook(Theme.themeChoice(), dark.isSelected(), Theme.colourChoice()));
+        JMenuItem preferences = new JMenuItem(t("Ustawienia", "Preferences") + "...");
+        preferences.setAccelerator(KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_COMMA,
+            Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
+        preferences.addActionListener(e -> select("settings"));
+        options.add(themes);
+        options.add(colours);
+        options.add(dark);
+        options.addSeparator();
+        options.add(preferences);
+        JMenuBar bar = new JMenuBar();
+        bar.add(options);
+        return bar;
+    }
+
+    /** Mode, Theme and Color with a preview: nothing changes until Apply; Cancel puts the choices back. */
+    private JComponent themesSection() {
+        JComboBox<String> mode = new JComboBox<>(new String[] { t("Jasny", "Light"), t("Ciemny", "Dark") });
+        JComboBox<ClassicLook.Choice> theme = new JComboBox<>(ClassicLook.themes().toArray(new ClassicLook.Choice[0]));
+        JComboBox<ClassicLook.Choice> colour = new JComboBox<>(ClassicLook.colours().toArray(new ClassicLook.Choice[0]));
+        Theme.Preview preview = new Theme.Preview();
+        JButton apply = Theme.button(t("Zastosuj", "Apply"), "primary"), cancel = Theme.button(t("Anuluj", "Cancel"), "secondary");
+        Runnable reset = () -> {
+            mode.setSelectedIndex(Theme.darkChosen() ? 1 : 0);
+            for (ClassicLook.Choice c : ClassicLook.themes()) if (c.id().equals(Theme.themeChoice())) theme.setSelectedItem(c);
+            for (ClassicLook.Choice c : ClassicLook.colours()) if (c.id().equals(Theme.colourChoice())) colour.setSelectedItem(c);
+        };
+        reset.run();
+        java.util.function.Supplier<String> themeId = () -> ((ClassicLook.Choice) theme.getSelectedItem()).id();
+        java.util.function.Supplier<String> colourId = () -> ((ClassicLook.Choice) colour.getSelectedItem()).id();
+        java.awt.event.ActionListener changed = e -> {
+            preview.show(themeId.get(), mode.getSelectedIndex() == 1, colourId.get());
+            boolean different = !themeId.get().equals(Theme.themeChoice()) || !colourId.get().equals(Theme.colourChoice())
+                || (mode.getSelectedIndex() == 1) != Theme.darkChosen();
+            apply.setEnabled(different);
+            cancel.setEnabled(different);
+        };
+        String[] names = { t("Tryb", "Mode"), t("Motyw", "Theme"), t("Kolor", "Color") };
+        JComboBox<?>[] boxes = { mode, theme, colour };
+        JPanel grid = new JPanel(new GridBagLayout());
+        grid.setOpaque(false);
+        GridBagConstraints g = new GridBagConstraints();
+        g.anchor = GridBagConstraints.WEST;
+        g.insets = new Insets(1, 0, 1, 12);
+        for (int i = 0; i < boxes.length; i++) {
+            boxes[i].addActionListener(changed);
+            boxes[i].setPreferredSize(new Dimension(190, 22));
+            boxes[i].getAccessibleContext().setAccessibleName(names[i]);
+            g.gridy = i;
+            g.gridx = 0;
+            grid.add(Theme.label(names[i], Theme.text(13f), Theme.TEXT), g);
+            g.gridx = 1;
+            grid.add(boxes[i], g);
+        }
+        g.gridy = boxes.length;
+        g.gridx = 1;
+        g.insets = new Insets(8, 0, 0, 0);
+        grid.add(Theme.row(8, apply, cancel), g);
+        apply.addActionListener(e -> applyLook(themeId.get(), mode.getSelectedIndex() == 1, colourId.get()));
+        cancel.addActionListener(e -> reset.run());
+        changed.actionPerformed(null);
+        return Theme.row(24, grid, preview);
+    }
+
+    /** Dark or light, from the switch in the bottom bar. */
+    private void appearanceChosen(boolean light) {
+        applyLook(Theme.themeChoice(), !light, Theme.colourChoice());
     }
 
     /** A speech bubble, for the Discord link (drawn, not Discord's own logo). */
@@ -984,8 +1069,8 @@ public final class PatchbayLauncher {
             "Mods that came with this Patchbay version are missing. The button gets it again and adds only the missing ones; nothing is overwritten."));
         pick.setAlignmentX(Component.LEFT_ALIGNMENT);
         v.add(pick);
-        bar.setPreferredSize(new Dimension(10, 4));
-        bar.setMaximumSize(new Dimension(Integer.MAX_VALUE, 4));
+        bar.setPreferredSize(new Dimension(10, 16));
+        bar.setMaximumSize(new Dimension(Integer.MAX_VALUE, 16));
         bar.setAlignmentX(Component.LEFT_ALIGNMENT);
         bar.setVisible(false);
         v.add(Box.createVerticalStrut(10));
@@ -1039,6 +1124,8 @@ public final class PatchbayLauncher {
         languageBox.getAccessibleContext().setAccessibleName(t("Język", "Language"));
         JPanel language = Theme.row(10, Theme.label(t("Język", "Language"), Theme.text(13f), Theme.MUTED), languageBox);
         col.add(section(null, null, language));
+        col.add(Box.createVerticalStrut(12));
+        col.add(section(null, null, themesSection()));
         col.add(Box.createVerticalStrut(12));
 
         col.add(backupSection());
@@ -1157,7 +1244,7 @@ public final class PatchbayLauncher {
         startButton.addActionListener(e -> start());
         versionBox.addActionListener(e -> refreshButtons());
 
-        content.setBackground(Theme.WELL);
+        content.setBackground(Theme.PAGE);
         content.add(patchbayPage(), "patchbay");
         content.add(libraryPage(), "library");
         content.add(sourcesPanel, "sources");
@@ -1166,11 +1253,12 @@ public final class PatchbayLauncher {
         content.add(launcherPage, "launcher");
         fillLauncherPage();
         JPanel root = new JPanel(new BorderLayout());
-        root.setBackground(Theme.WELL);
+        root.setBackground(Theme.PAGE);
         root.add(topBar(), BorderLayout.NORTH);
         root.add(bottomBar(), BorderLayout.SOUTH);
         root.add(content, BorderLayout.CENTER);
         frame.setContentPane(root);
+        frame.setJMenuBar(menuBar());
         java.net.URL iconUrl = PatchbayLauncher.class.getResource("/icon-128.png");
         if (iconUrl != null) frame.setIconImage(new ImageIcon(iconUrl).getImage());
         frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
@@ -1706,7 +1794,7 @@ public final class PatchbayLauncher {
         }
         try {
             Theme.loadFonts();
-            Theme.palette(Theme.lightChosen());
+            Theme.palette();
         } catch (Throwable t) {
             startFailed(t);
             return;
@@ -1786,7 +1874,25 @@ public final class PatchbayLauncher {
             System.out.println((ok ? "ok    " : "FAIL  ") + what);
             if (!ok) System.exit(1);
         }
+        /** Classic Look: the three settings, their fallbacks and the Color recipe. */
+        static void lookTest() {
+            check(ClassicLook.themes().size() == 3 && ClassicLook.colours().size() == 7, "three themes, default and six colours");
+            check("classic".equals(ClassicLook.themeId("gone")) && "classic".equals(ClassicLook.themeId(null)) && "default".equals(ClassicLook.colourId("gone")), "unknown ids fall back");
+            for (ClassicLook.Choice th : ClassicLook.themes())
+                for (boolean dark : new boolean[] { false, true }) {
+                    ClassicLook.Palette base = ClassicLook.palette(th.id(), dark, "default");
+                    for (ClassicLook.Choice co : ClassicLook.colours()) {
+                        ClassicLook.Palette p = ClassicLook.palette(th.id(), dark, co.id());
+                        boolean ok = p.get("face").equals(base.get("face")) && p.get("text").equals(base.get("text"))
+                            && Math.abs(ClassicLook.luminance(p.get("title1")) - ClassicLook.luminance(base.get("title1"))) < 0.02;
+                        if (!ok) check(false, "colour " + co.id() + " on " + th.id() + (dark ? " dark" : " light"));
+                    }
+                }
+            check(true, "colours keep backgrounds, text and title lightness in every theme and mode");
+        }
+
         static void run(String[] args) throws Exception {
+            lookTest();
             check(compareVersions("0.36.0-dev.14", "0.36.0-dev.9") > 0, "dev.14 > dev.9");
             check(compareVersions("0.36.0-dev.9+bitwig-6.1.7", "0.36.0-dev.13") < 0, "dev.9+meta < dev.13");
             check(compareVersions("1.0.0", "1.0.0-dev.3") > 0, "1.0.0 > 1.0.0-dev.3");
