@@ -709,11 +709,11 @@ public final class PatchbayLauncher {
         rebuild();
     }
 
-    /** Options: Theme and Color, Dark Mode and Preferences (the settings page). Choices here apply at once. */
+    /** Options: Theme and Color and Preferences (the settings page). Choices here apply at once. */
     private JMenuBar menuBar() {
         JMenu options = new JMenu(t("Opcje", "Options"));
         JMenu themes = new JMenu(t("Motyw", "Theme"));
-        for (ClassicLook.Choice c : ClassicLook.themes()) {
+        for (ClassicLook.Choice c : Theme.themes()) {
             JRadioButtonMenuItem item = new JRadioButtonMenuItem(c.name(), c.id().equals(Theme.themeChoice()));
             item.addActionListener(e -> applyLook(c.id(), Theme.darkChosen(), Theme.colourChoice()));
             themes.add(item);
@@ -724,15 +724,13 @@ public final class PatchbayLauncher {
             item.addActionListener(e -> applyLook(Theme.themeChoice(), Theme.darkChosen(), c.id()));
             colours.add(item);
         }
-        JCheckBoxMenuItem dark = new JCheckBoxMenuItem(t("Tryb ciemny", "Dark Mode"), Theme.darkChosen());
-        dark.addActionListener(e -> applyLook(Theme.themeChoice(), dark.isSelected(), Theme.colourChoice()));
         JMenuItem preferences = new JMenuItem(t("Ustawienia", "Preferences") + "...");
         preferences.setAccelerator(KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_COMMA,
             Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
         preferences.addActionListener(e -> select("settings"));
         options.add(themes);
+        colours.setEnabled(!Theme.original()); // the original theme has its own colours
         options.add(colours);
-        options.add(dark);
         options.addSeparator();
         options.add(preferences);
         JMenuBar bar = new JMenuBar();
@@ -740,30 +738,28 @@ public final class PatchbayLauncher {
         return bar;
     }
 
-    /** Mode, Theme and Color with a preview: nothing changes until Apply; Cancel puts the choices back. */
+    /** Theme and Color with a preview: nothing changes until Apply; Cancel puts the choices back. */
     private JComponent themesSection() {
-        JComboBox<String> mode = new JComboBox<>(new String[] { t("Jasny", "Light"), t("Ciemny", "Dark") });
-        JComboBox<ClassicLook.Choice> theme = new JComboBox<>(ClassicLook.themes().toArray(new ClassicLook.Choice[0]));
+        JComboBox<ClassicLook.Choice> theme = new JComboBox<>(Theme.themes().toArray(new ClassicLook.Choice[0]));
         JComboBox<ClassicLook.Choice> colour = new JComboBox<>(ClassicLook.colours().toArray(new ClassicLook.Choice[0]));
         Theme.Preview preview = new Theme.Preview();
         JButton apply = Theme.button(t("Zastosuj", "Apply"), "primary"), cancel = Theme.button(t("Anuluj", "Cancel"), "secondary");
         Runnable reset = () -> {
-            mode.setSelectedIndex(Theme.darkChosen() ? 1 : 0);
-            for (ClassicLook.Choice c : ClassicLook.themes()) if (c.id().equals(Theme.themeChoice())) theme.setSelectedItem(c);
+            for (ClassicLook.Choice c : Theme.themes()) if (c.id().equals(Theme.themeChoice())) theme.setSelectedItem(c);
             for (ClassicLook.Choice c : ClassicLook.colours()) if (c.id().equals(Theme.colourChoice())) colour.setSelectedItem(c);
         };
         reset.run();
         java.util.function.Supplier<String> themeId = () -> ((ClassicLook.Choice) theme.getSelectedItem()).id();
         java.util.function.Supplier<String> colourId = () -> ((ClassicLook.Choice) colour.getSelectedItem()).id();
         java.awt.event.ActionListener changed = e -> {
-            preview.show(themeId.get(), mode.getSelectedIndex() == 1, colourId.get());
-            boolean different = !themeId.get().equals(Theme.themeChoice()) || !colourId.get().equals(Theme.colourChoice())
-                || (mode.getSelectedIndex() == 1) != Theme.darkChosen();
+            preview.show(themeId.get(), Theme.darkChosen(), colourId.get());
+            colour.setEnabled(!Theme.ORIGINAL.equals(themeId.get()));
+            boolean different = !themeId.get().equals(Theme.themeChoice()) || !colourId.get().equals(Theme.colourChoice());
             apply.setEnabled(different);
             cancel.setEnabled(different);
         };
-        String[] names = { t("Tryb", "Mode"), t("Motyw", "Theme"), t("Kolor", "Color") };
-        JComboBox<?>[] boxes = { mode, theme, colour };
+        String[] names = { t("Motyw", "Theme"), t("Kolor", "Color") };
+        JComboBox<?>[] boxes = { theme, colour };
         JPanel grid = new JPanel(new GridBagLayout());
         grid.setOpaque(false);
         GridBagConstraints g = new GridBagConstraints();
@@ -783,7 +779,7 @@ public final class PatchbayLauncher {
         g.gridx = 1;
         g.insets = new Insets(8, 0, 0, 0);
         grid.add(Theme.row(8, apply, cancel), g);
-        apply.addActionListener(e -> applyLook(themeId.get(), mode.getSelectedIndex() == 1, colourId.get()));
+        apply.addActionListener(e -> applyLook(themeId.get(), Theme.darkChosen(), colourId.get()));
         cancel.addActionListener(e -> reset.run());
         changed.actionPerformed(null);
         return Theme.row(24, grid, preview);
@@ -1069,8 +1065,8 @@ public final class PatchbayLauncher {
             "Mods that came with this Patchbay version are missing. The button gets it again and adds only the missing ones; nothing is overwritten."));
         pick.setAlignmentX(Component.LEFT_ALIGNMENT);
         v.add(pick);
-        bar.setPreferredSize(new Dimension(10, 16));
-        bar.setMaximumSize(new Dimension(Integer.MAX_VALUE, 16));
+        bar.setPreferredSize(new Dimension(10, Theme.original() ? 4 : 16));
+        bar.setMaximumSize(new Dimension(Integer.MAX_VALUE, Theme.original() ? 4 : 16));
         bar.setAlignmentX(Component.LEFT_ALIGNMENT);
         bar.setVisible(false);
         v.add(Box.createVerticalStrut(10));
@@ -1888,6 +1884,7 @@ public final class PatchbayLauncher {
                         if (!ok) check(false, "colour " + co.id() + " on " + th.id() + (dark ? " dark" : " light"));
                     }
                 }
+            check(Theme.themes().size() == 4 && Theme.ORIGINAL.equals(Theme.themes().get(0).id()), "the original theme is offered first");
             check(true, "colours keep backgrounds, text and title lightness in every theme and mode");
         }
 

@@ -16,7 +16,8 @@ import java.util.Locale;
 import java.util.function.Consumer;
 
 /**
- * The launcher's look: Classic Look (see ClassicLook) with its three settings, Mode, Theme and Color.
+ * The launcher's look: Classic Look (see ClassicLook) with its three settings, Mode, Theme and Color,
+ * or the theme "Original" (see OriginalLook), which has no Color.
  * The names below are the launcher's roles, each mapped onto the tokens of the chosen palette.
  */
 public final class Theme {
@@ -30,15 +31,40 @@ public final class Theme {
     static Color SEL, SEL_TEXT;
     static Color BADGE, UPDATE;
     static Color CONTROL, CONTROL_HOVER, EDGE;
-    private static boolean light;
+    // used by the original look only
+    static Color ACCENT_INK, ACCENT_SEL, START, START_INK, NAV_ON;
+    private static boolean light, original;
+
+    static final String ORIGINAL = "original";
+    static boolean original() { return original; }
+
+    /** The original theme, the default, and then Classic Look's. */
+    static java.util.List<ClassicLook.Choice> themes() {
+        java.util.List<ClassicLook.Choice> all = new java.util.ArrayList<>(ClassicLook.themes());
+        all.add(0, new ClassicLook.Choice(ORIGINAL, "Original"));
+        return all;
+    }
 
     static { palette(); }
 
     static boolean light() { return light; }
 
     // The three settings, kept apart as Classic Look asks.
-    static String themeChoice() { return ClassicLook.themeId(I18n.setting("theme")); }
-    static boolean darkChosen() { return "true".equals(I18n.setting("darkMode")); }
+    /** The original look unless one of Classic Look's themes was chosen. */
+    static String themeChoice() {
+        String chosen = I18n.setting("theme");
+        for (ClassicLook.Choice c : ClassicLook.themes()) if (c.id().equals(chosen)) return chosen;
+        return ORIGINAL;
+    }
+    /**
+     * Light or dark. Until one is chosen: the original look is dark, as it always was (or light, when the launcher's
+     * earlier "appearance" setting says so), and Classic Look's themes are light.
+     */
+    static boolean darkChosen() {
+        String chosen = I18n.setting("darkMode");
+        if (chosen != null) return "true".equals(chosen);
+        return ORIGINAL.equals(themeChoice()) && !"light".equals(I18n.setting("appearance"));
+    }
     static String colourChoice() { return ClassicLook.colourId(I18n.setting("colour")); }
     static boolean lightChosen() { return !darkChosen(); }
 
@@ -50,6 +76,11 @@ public final class Theme {
 
     /** Reads the settings and sets the colours. */
     static void palette() {
+        original = ORIGINAL.equals(themeChoice());
+        if (original) {
+            originalPalette();
+            return;
+        }
         ClassicLook.Palette p = ClassicLook.palette(themeChoice(), darkChosen(), colourChoice());
         ClassicLook.pal = p;
         light = !p.dark;
@@ -67,10 +98,35 @@ public final class Theme {
         CONTROL = face; CONTROL_HOVER = p.get("light");
     }
 
+    private static void originalPalette() {
+        ClassicLook.pal = ClassicLook.palette("classic", darkChosen(), "default"); // not painted, only kept valid
+        light = !darkChosen();
+        if (darkChosen()) {
+            TITLE = new Color(0x121212); FRAME = new Color(0x1C1C1C); HEAD = new Color(0x242424);
+            WELL = new Color(0x161616); LINE = new Color(0x3A3A3A); HAIR = new Color(0x2A2A2A);
+            TEXT = new Color(0xEDEDED); STRONG = Color.WHITE; SOFT = new Color(0xCFCFCF); MUTED = new Color(0x909090); DIM = new Color(0x5C5C5C);
+            FAULT = new Color(0xFF4A3D); FAULT_TEXT = new Color(0xFF7A70); DANGER_HOVER = new Color(0x2A1614); DISABLED = new Color(0x1C1C1C);
+            ACCENT = new Color(0xFF6A1A); ACCENT_INK = new Color(0x161616); ACCENT_SEL = new Color(0x2E2017); ACCENT_SOFT = new Color(0xFFA36B);
+            START = new Color(0xFF6A1A); START_INK = new Color(0x161616);
+            BADGE = new Color(0xFF4A3D); UPDATE = new Color(0xFF6A1A);
+            CONTROL = new Color(0x2A2A2A); CONTROL_HOVER = new Color(0x333333); EDGE = new Color(0x3A3A3A); NAV_ON = new Color(0x2A2A2A);
+        } else {
+            TITLE = new Color(0xFBFBF9); FRAME = new Color(0xFFFFFF); HEAD = new Color(0xF1F1EE);
+            WELL = new Color(0xF4F4F1); LINE = new Color(0xCFCFC9); HAIR = new Color(0xE6E6E1);
+            TEXT = new Color(0x1D1E20); STRONG = new Color(0x0F1011); SOFT = new Color(0x33353A); MUTED = new Color(0x5C5F64); DIM = new Color(0x9A9CA1);
+            FAULT = new Color(0xD93A30); FAULT_TEXT = new Color(0xB3261E); DANGER_HOVER = new Color(0xFCE8E6); DISABLED = new Color(0xECECE8);
+            ACCENT = new Color(0xF2600F); ACCENT_INK = new Color(0x17181A); ACCENT_SEL = new Color(0xFCE6D8); ACCENT_SOFT = new Color(0xC2470A);
+            START = new Color(0x2EC4B6); START_INK = new Color(0x06201D);
+            BADGE = new Color(0xE5372E); UPDATE = new Color(0xC7362E);
+            CONTROL = new Color(0xECECE7); CONTROL_HOVER = new Color(0xE2E2DC); EDGE = new Color(0xDEDED9); NAV_ON = new Color(0xFCE3D2);
+        }
+        PAGE = WELL; SEL = ACCENT_SEL; SEL_TEXT = TEXT;
+    }
+
     /** A colour for HTML in labels. */
     static String hex(Color c) { return String.format("#%06X", c.getRGB() & 0xFFFFFF); }
 
-    private static Font mono;
+    private static Font mono, regular, medium, semibold;
     private static final String FACE = face();
 
     private static String face() {
@@ -84,6 +140,9 @@ public final class Theme {
     /** Loads the bundled monospaced font, which the guide's code uses. */
     static void loadFonts() {
         mono = font("/fonts/JetBrainsMonoNL-Regular.ttf");
+        regular = font("/fonts/Inter-Regular.ttf");
+        medium = font("/fonts/Inter-Medium.ttf");
+        semibold = font("/fonts/Inter-SemiBold.ttf");
     }
 
     private static Font font(String resource) {
@@ -97,11 +156,16 @@ public final class Theme {
         }
     }
 
-    static Font text(float size) { return new Font(FACE, Font.PLAIN, Math.round(size)); }
-    static Font medium(float size) { return text(size); }
-    static Font bold(float size) { return new Font(FACE, Font.BOLD, Math.round(size)); }
-    /** Versions and counts: the same face as the rest, as in the classic desktops. */
-    static Font mono(float size) { return text(size); }
+    /** The original look's Inter, or the system's face without it. */
+    static Font originalFont(boolean strong, float size) {
+        Font f = strong ? semibold : regular;
+        return f != null ? f.deriveFont(size) : new Font(Font.SANS_SERIF, strong ? Font.BOLD : Font.PLAIN, Math.round(size));
+    }
+    static Font text(float size) { return original ? originalFont(false, size) : new Font(FACE, Font.PLAIN, Math.round(size)); }
+    static Font medium(float size) { return original && medium != null ? medium.deriveFont(size) : text(size); }
+    static Font bold(float size) { return original ? originalFont(true, size) : new Font(FACE, Font.BOLD, Math.round(size)); }
+    /** Versions and counts: monospaced in the original look, else the same face as the rest. */
+    static Font mono(float size) { return original ? code(size) : text(size); }
     static Font code(float size) { return mono != null ? mono.deriveFont(size) : new Font(Font.MONOSPACED, Font.PLAIN, Math.round(size)); }
 
     /**
@@ -151,16 +215,30 @@ public final class Theme {
         }, AWTEvent.MOUSE_EVENT_MASK);
     }
 
+    /** The defaults the last install() set. */
+    private static final java.util.List<Object> INSTALLED = new java.util.ArrayList<>();
+
     /** Sets the look before any window is built. */
     static void install() {
+        for (Object key : INSTALLED) UIManager.put(key, null); // what the previous theme set
+        INSTALLED.clear();
         SPLITS.clear(); // panes of a window built before (language or appearance changed)
         try {
             UIManager.setLookAndFeel(new MetalLookAndFeel());
         } catch (Exception ignored) { }
-        UIDefaults d = UIManager.getDefaults();
-        d.put("ClassLoader", Theme.class.getClassLoader());
-        if (Platform.MAC) macEditKeys(d);
+        if (Platform.MAC) macEditKeys(UIManager.getDefaults());
         editMenu();
+        UIDefaults d = new UIDefaults();
+        d.put("ClassLoader", Theme.class.getClassLoader());
+        if (original) OriginalLook.install(d);
+        else classicDefaults(d);
+        for (Object key : java.util.Collections.list(d.keys())) {
+            UIManager.put(key, d.get(key));
+            INSTALLED.add(key);
+        }
+    }
+
+    private static void classicDefaults(UIDefaults d) {
         Color face = ClassicLook.c("face"), window = ClassicLook.c("window");
         Color menu = ClassicLook.bevel() ? face : window;
         put(d, menu, "PopupMenu.background", "Menu.background", "MenuItem.background", "CheckBoxMenuItem.background", "RadioButtonMenuItem.background");
@@ -221,7 +299,7 @@ public final class Theme {
     }
 
     /** The tick or dot before a menu's checkable item. */
-    private record MenuMark(boolean radio) implements Icon {
+    record MenuMark(boolean radio) implements Icon {
         @Override public int getIconWidth() { return 13; }
         @Override public int getIconHeight() { return 13; }
         @Override public void paintIcon(Component c, Graphics g, int x, int y) {
@@ -446,9 +524,10 @@ public final class Theme {
     }
 
     static final class CheckIcon implements Icon {
-        @Override public int getIconWidth() { return 13; }
-        @Override public int getIconHeight() { return 13; }
+        @Override public int getIconWidth() { return original ? 18 : 13; }
+        @Override public int getIconHeight() { return original ? 18 : 13; }
         @Override public void paintIcon(Component c, Graphics g, int x, int y) {
+            if (original) { new OriginalLook.CheckIcon().paintIcon(c, g, x, y); return; }
             boolean on = c instanceof AbstractButton b && b.getModel().isSelected();
             ClassicLook.checkBox(g, x, y, on, c.isEnabled());
         }
@@ -476,6 +555,7 @@ public final class Theme {
             setOpaque(false);
         }
         @Override protected void paintComponent(Graphics g) {
+            if (original) { OriginalLook.card(g, getWidth(), getHeight(), fill); return; }
             g.setColor(fill);
             g.fillRect(0, 0, getWidth(), getHeight());
             ClassicLook.edge(g, 0, 0, getWidth(), getHeight(), !fill.equals(FRAME));
@@ -487,8 +567,8 @@ public final class Theme {
         Switch(boolean on, String label, Consumer<Boolean> changed) {
             super("", on);
             putClientProperty("kind", "switch");
-            setPreferredSize(new Dimension(21, 21));
-            setMinimumSize(new Dimension(21, 21));
+            setPreferredSize(original ? new Dimension(40, 24) : new Dimension(21, 21));
+            setMinimumSize(getPreferredSize());
             setToolTipText(label);
             getAccessibleContext().setAccessibleName(label);
             setBorder(new EmptyBorder(0, 0, 0, 0));
@@ -499,6 +579,7 @@ public final class Theme {
             addActionListener(e -> changed.accept(isSelected()));
         }
         @Override protected void paintComponent(Graphics g) {
+            if (original) { OriginalLook.toggle(g, this); return; }
             ClassicLook.checkBox(g, (getWidth() - 13) / 2, (getHeight() - 13) / 2, isSelected(), isEnabled());
             if (isFocusOwner()) ClassicLook.focus(g, 1, 1, getWidth() - 2, getHeight() - 2);
         }
@@ -513,8 +594,8 @@ public final class Theme {
             this.lightName = lightName;
             this.darkName = darkName;
             putClientProperty("kind", "switch");
-            setPreferredSize(new Dimension(52, 24));
-            setMinimumSize(new Dimension(52, 24));
+            setPreferredSize(original ? new Dimension(60, 28) : new Dimension(52, 24));
+            setMinimumSize(getPreferredSize());
             setBorder(new EmptyBorder(0, 0, 0, 0));
             setContentAreaFilled(false);
             setBorderPainted(false);
@@ -532,6 +613,7 @@ public final class Theme {
         }
 
         @Override protected void paintComponent(Graphics g) {
+            if (original) { OriginalLook.modeSwitch(g, this); return; }
             boolean light = isSelected();
             ClassicLook.raised(g, 0, 0, 26, 24, light, false);
             ClassicLook.raised(g, 26, 0, 26, 24, !light, false);
@@ -544,7 +626,7 @@ public final class Theme {
             if (isFocusOwner()) ClassicLook.focus(g, 2, 2, 48, 20);
         }
 
-        private static void sun(Graphics2D g2, float cx, float cy, Color c) {
+        static void sun(Graphics2D g2, float cx, float cy, Color c) {
             g2.setColor(c);
             g2.fill(new java.awt.geom.Ellipse2D.Float(cx - 3.2f, cy - 3.2f, 6.4f, 6.4f));
             g2.setStroke(new BasicStroke(1.4f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
@@ -555,7 +637,7 @@ public final class Theme {
             }
         }
 
-        private static void moon(Graphics2D g2, float cx, float cy, Color c) {
+        static void moon(Graphics2D g2, float cx, float cy, Color c) {
             java.awt.geom.Area moon = new java.awt.geom.Area(new java.awt.geom.Ellipse2D.Float(cx - 5.5f, cy - 5.5f, 11f, 11f));
             moon.subtract(new java.awt.geom.Area(new java.awt.geom.Ellipse2D.Float(cx - 2.2f, cy - 7.6f, 11f, 11f)));
             g2.setColor(c);
@@ -590,6 +672,13 @@ public final class Theme {
         }
 
         @Override protected void paintComponent(Graphics g) {
+            if (ORIGINAL.equals(theme)) {
+                Graphics2D o = (Graphics2D) g.create();
+                o.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+                OriginalLook.preview(o, getWidth(), getHeight(), dark);
+                o.dispose();
+                return;
+            }
             ClassicLook.Palette now = ClassicLook.pal;
             ClassicLook.pal = ClassicLook.palette(theme, dark, colour); // painting is on one thread: swapped for this picture only
             Graphics2D g2 = (Graphics2D) g.create();
@@ -600,7 +689,7 @@ public final class Theme {
                 g2.fillRect(0, 0, w, h);
                 ClassicLook.edge(g2, 0, 0, w, h, false);
                 ClassicLook.titleBar(g2, 3, 3, w - 6, 22);
-                g2.setFont(bold(13f));
+                g2.setFont(new Font(FACE, Font.BOLD, 13));
                 g2.setColor(ClassicLook.c("titleText"));
                 g2.drawString("Patchbay Launcher", 9, 19);
                 g2.setColor(ClassicLook.c("window"));
@@ -608,7 +697,7 @@ public final class Theme {
                 ClassicLook.edge(g2, 10, 32, w - 20, 68, true);
                 g2.setColor(ClassicLook.c("selection"));
                 g2.fillRect(12, 54, w - 24, 20);
-                g2.setFont(text(13f));
+                g2.setFont(new Font(FACE, Font.PLAIN, 13));
                 String[] rows = { "Patchbay", "My gear", "Browse" };
                 for (int i = 0; i < rows.length; i++) {
                     g2.setColor(ClassicLook.c(i == 1 ? "selectionText" : "text"));
@@ -666,8 +755,11 @@ public final class Theme {
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
             int w = getWidth(), h = getHeight();
-            ClassicLook.raised(g2, 0, 0, w, h, getModel().isArmed() && getModel().isPressed(), getModel().isRollover());
-            if (isFocusOwner()) ClassicLook.focus(g2, 4, 4, w - 8, h - 8);
+            if (original) OriginalLook.updateBar(g2, this, w, h);
+            else {
+                ClassicLook.raised(g2, 0, 0, w, h, getModel().isArmed() && getModel().isPressed(), getModel().isRollover());
+                if (isFocusOwner()) ClassicLook.focus(g2, 4, 4, w - 8, h - 8);
+            }
             // right: count and chevron
             String n = String.valueOf(count);
             g2.setFont(bold(12f));
@@ -885,7 +977,8 @@ public final class Theme {
                 @Override public void paint(Graphics g) {
                     Graphics2D g2 = (Graphics2D) g.create();
                     g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                    ClassicLook.raised(g2, (getWidth() - 7) / 2, (getHeight() - 44) / 2, 7, 44, false, over);
+                    if (original) OriginalLook.divider(g2, getWidth(), getHeight(), over);
+                    else ClassicLook.raised(g2, (getWidth() - 7) / 2, (getHeight() - 44) / 2, 7, 44, false, over);
                     g2.dispose();
                 }
             };
@@ -932,10 +1025,15 @@ public final class Theme {
         }
     }
 
-    /** A row of tabs standing on a line; the tabs are buttons of kind "nav". */
+    /** A row of tabs (standing on a line; in a rounded well in the original look); the tabs are buttons of kind "nav". */
     static JPanel tabStrip(String name) {
-        JPanel tabs = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
+        JPanel tabs = new JPanel(new FlowLayout(FlowLayout.CENTER, original && light ? 2 : 0, 0)) {
+            @Override protected void paintComponent(Graphics g) {
+                if (original) OriginalLook.card(g, getWidth(), getHeight(), WELL);
+            }
+        };
         tabs.setOpaque(false);
+        if (original) tabs.setBorder(new EmptyBorder(3, 3, 3, 3));
         tabs.getAccessibleContext().setAccessibleName(name);
         return tabs;
     }
@@ -1174,7 +1272,8 @@ public final class Theme {
      * "3 / 8" beside it. Hidden while nothing runs.
      */
     static final class Progress extends JComponent {
-        private static final int LENGTH = 186, THICK = 12, PIECE = 48;
+        private static final int LENGTH = 186, PIECE = 48;
+        private final int THICK = original ? 3 : 12;
         private int step, done, total;
         private final javax.swing.Timer sweep = new javax.swing.Timer(30, e -> { step = (step + 6) % (LENGTH + PIECE); repaint(); });
 
@@ -1229,8 +1328,9 @@ public final class Theme {
         @Override protected void paintComponent(Graphics g) {
             Graphics2D g2 = (Graphics2D) g.create();
             Graphics2D trough = (Graphics2D) g.create(0, (getHeight() - THICK) / 2, LENGTH, THICK);
-            if (total > 0) ClassicLook.blocks(trough, LENGTH, THICK, 0, Math.round(LENGTH * Math.min(1f, done / (float) total)));
-            else ClassicLook.blocks(trough, LENGTH, THICK, step - PIECE, step);
+            int from = total > 0 ? 0 : step - PIECE, to = total > 0 ? Math.round(LENGTH * Math.min(1f, done / (float) total)) : step;
+            if (original) OriginalLook.progress(trough, LENGTH, THICK, from, to);
+            else ClassicLook.blocks(trough, LENGTH, THICK, from, to);
             trough.dispose();
             String text = label();
             if (text != null) {
@@ -1253,7 +1353,8 @@ public final class Theme {
         JPanel box = new JPanel();
         box.setLayout(new BoxLayout(box, BoxLayout.Y_AXIS));
         box.setOpaque(false);
-        JLabel head = label(PatchbayLauncher.t("Linki", "Links"), bold(12f), TEXT);
+        String word = PatchbayLauncher.t("Linki", "Links");
+        JLabel head = original ? label(word.toUpperCase(Locale.ROOT), text(11f), MUTED) : label(word, bold(12f), TEXT);
         head.setAlignmentX(Component.LEFT_ALIGNMENT);
         box.add(head);
         box.add(Box.createVerticalStrut(6));
@@ -1447,7 +1548,7 @@ public final class Theme {
     // ---------- tables ----------
 
     static void styleTable(JTable table) {
-        table.setRowHeight(24);
+        table.setRowHeight(original ? 34 : 24);
         table.setShowVerticalLines(false);
         table.setShowHorizontalLines(true);
         table.setGridColor(HAIR);
@@ -1459,7 +1560,7 @@ public final class Theme {
         table.setFont(text(13f));
         JTableHeader h = table.getTableHeader();
         h.setReorderingAllowed(false);
-        h.setPreferredSize(new Dimension(10, 22));
+        h.setPreferredSize(new Dimension(10, original ? 28 : 22));
         h.setDefaultRenderer(new DefaultTableCellRenderer() {
             @Override public Component getTableCellRendererComponent(JTable t, Object v, boolean s, boolean f, int r, int c) {
                 JLabel l = (JLabel) super.getTableCellRendererComponent(t, v == null ? "" : v.toString(), false, false, r, c);
@@ -1467,6 +1568,12 @@ public final class Theme {
                 l.setForeground(TEXT);
                 l.setFont(text(12f));
                 l.setBorder(new ClassicLook.Edge(false, 0, 8, 0, 4));
+                if (original) {
+                    l.setText(l.getText().toUpperCase(Locale.ROOT));
+                    l.setForeground(MUTED);
+                    l.setFont(mono(11f));
+                    l.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, EDGE), new EmptyBorder(0, 10, 0, 6)));
+                }
                 return l;
             }
         });
@@ -1488,6 +1595,9 @@ public final class Theme {
                 box.setHorizontalAlignment(SwingConstants.CENTER);
                 box.setOpaque(true);
                 box.setBackground(s ? SEL : WELL);
+                // the original look marks the selected row with an accent edge on its left
+                box.setBorderPainted(original && s);
+                box.setBorder(original && s ? BorderFactory.createMatteBorder(0, 2, 0, 0, ACCENT) : new EmptyBorder(0, 0, 0, 0));
                 box.setEnabled(t.isCellEditable(r, c) || Boolean.TRUE.equals(v));
             }
             return comp;
@@ -1505,7 +1615,7 @@ public final class Theme {
                 JLabel l = (JLabel) super.getTableCellRendererComponent(t, v, s, false, r, c);
                 l.setBorder(new EmptyBorder(0, 10, 0, 6));
                 l.setFont(mono(12f));
-                l.setForeground(s ? SEL_TEXT : color);
+                l.setForeground(s && !original ? SEL_TEXT : color);
                 return l;
             }
         };
@@ -1522,8 +1632,8 @@ public final class Theme {
                 l.setToolTipText(name.isEmpty() ? null : name);
                 l.setBorder(new EmptyBorder(0, 10, 0, 6));
                 l.setFont(medium(13f));
-                l.setForeground(s ? SEL_TEXT : dim ? MUTED : TEXT);
-                if (s) l.setText(name.replaceAll("<font color='#[0-9A-Fa-f]{6}'>", "<font color='" + hex(SEL_TEXT) + "'>"));
+                l.setForeground(s && !original ? SEL_TEXT : dim ? MUTED : TEXT);
+                if (s && !original) l.setText(name.replaceAll("<font color='#[0-9A-Fa-f]{6}'>", "<font color='" + hex(SEL_TEXT) + "'>"));
                 return l;
             }
         };
@@ -1547,7 +1657,7 @@ public final class Theme {
                 l.setToolTipText(category.isEmpty() ? null : category);
                 l.setBorder(new EmptyBorder(0, 10, 0, 6));
                 l.setFont(text(13f));
-                l.setForeground(s ? SEL_TEXT : dim ? DIM : colours.apply(category));
+                l.setForeground(s && !original ? SEL_TEXT : dim ? DIM : colours.apply(category));
                 return l;
             }
         };
@@ -1559,7 +1669,7 @@ public final class Theme {
             @Override public Component getTableCellRendererComponent(JTable t, Object v, boolean s, boolean f, int r, int c) {
                 JLabel l = (JLabel) super.getTableCellRendererComponent(t, "", s, false, r, c);
                 boolean on = Boolean.TRUE.equals(v);
-                l.setIcon(Categories.icon(on ? "favorites-filled" : "favorites", s ? SEL_TEXT : on ? ACCENT : DIM, 16));
+                l.setIcon(Categories.icon(on ? "favorites-filled" : "favorites", s && !original ? SEL_TEXT : on ? ACCENT : DIM, 16));
                 l.setHorizontalAlignment(SwingConstants.CENTER);
                 l.setToolTipText(on ? PatchbayLauncher.t("Usuń z ulubionych", "Remove from favourites") : PatchbayLauncher.t("Dodaj do ulubionych", "Add to favourites"));
                 return l;
@@ -1593,6 +1703,7 @@ public final class Theme {
 
     /** The mark before a status: dot, tick, plus or cross, drawn so it never depends on a font's glyphs. */
     static void paintMark(Graphics2D g2, String kind, int x, int cy, Color color) {
+        if (original && !light && OriginalLook.paintDot(g2, kind, x, cy)) return;
         g2.setColor(color);
         switch (kind) {
             case "update", "active" -> g2.fillOval(x + 1, cy - 4, 8, 8);
@@ -1687,7 +1798,7 @@ public final class Theme {
             if (text.isEmpty()) { g2.dispose(); return; }
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-            Color color = selected ? SEL_TEXT : statusColor(kind);
+            Color color = selected && !original ? SEL_TEXT : statusColor(kind);
             int cy = getHeight() / 2, x = 10;
             paintMark(g2, kind, x, cy, color);
             g2.setFont(kind.equals("update") || kind.equals("active") ? medium(13f) : text(13f));
@@ -1720,7 +1831,7 @@ public final class Theme {
     /** A scroll pane with a sunken frame, for tables and lists. */
     static JScrollPane framed(JComponent inside) {
         JScrollPane s = new JScrollPane(inside);
-        s.setBorder(new ClassicLook.Edge(true, 2, 2, 2, 2));
+        s.setBorder(original ? BorderFactory.createLineBorder(EDGE) : new ClassicLook.Edge(true, 2, 2, 2, 2));
         s.getViewport().setBackground(WELL);
         return s;
     }

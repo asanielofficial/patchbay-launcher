@@ -836,7 +836,7 @@ final class Sources {
             JPanel row = new JPanel(new BorderLayout(12, 0));
             row.setBackground(selected ? Theme.SEL : Theme.WELL);
             row.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Theme.HAIR),
-                selected ? BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 3, 0, 0, Theme.SEL), new EmptyBorder(8, 11, 8, 12))
+                selected ? BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 3, 0, 0, Theme.original() ? Theme.ACCENT : Theme.SEL), new EmptyBorder(8, 11, 8, 12))
                     : new EmptyBorder(8, 14, 8, 12)));
             row.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
             JPanel text = new JPanel();
@@ -859,7 +859,7 @@ final class Sources {
             row.addMouseListener(pick);
             for (Component c : text.getComponents()) c.addMouseListener(pick);
             for (Component c : top.getComponents()) c.addMouseListener(pick);
-            if (selected) onSelection(row);
+            if (selected && !Theme.original()) onSelection(row);
             row.setMaximumSize(new Dimension(Integer.MAX_VALUE, row.getPreferredSize().height));
             return row;
         }
@@ -1019,7 +1019,7 @@ final class Sources {
             row.setBackground(selected ? Theme.SEL : Theme.WELL);
             // the row being edited is marked like a selected list row: a darker fill and an orange edge on the left
             row.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Theme.HAIR),
-                selected ? BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 3, 0, 0, Theme.SEL), new EmptyBorder(8, 11, 8, 12))
+                selected ? BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 3, 0, 0, Theme.original() ? Theme.ACCENT : Theme.SEL), new EmptyBorder(8, 11, 8, 12))
                     : new EmptyBorder(8, 14, 8, 12)));
             Theme.Switch sw = new Theme.Switch(s.enabled(),
                 (s.enabled() ? PatchbayLauncher.t("Wyłącz ", "Turn off ") : PatchbayLauncher.t("Włącz ", "Turn on ")) + s.repo(),
@@ -1052,7 +1052,7 @@ final class Sources {
             right.setOpaque(false);
             right.add(edit);
             row.add(right, BorderLayout.EAST);
-            if (selected) onSelection(row);
+            if (selected && !Theme.original()) onSelection(row);
             row.setMaximumSize(new Dimension(Integer.MAX_VALUE, row.getPreferredSize().height));
             return row;
         }

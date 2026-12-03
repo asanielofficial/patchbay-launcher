@@ -239,13 +239,16 @@ final class SidePanel extends JPanel {
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
             g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
             boolean on = entry.key().equals(selected);
-            if (on || over) {
+            if ((on || over) && Theme.original()) {
+                g2.setColor(on ? Theme.CONTROL_HOVER : Theme.CONTROL);
+                g2.fillRoundRect(0, 1, getWidth(), getHeight() - 2, 8, 8);
+            } else if (on || over) {
                 g2.setColor(on ? Theme.SEL : Theme.HEAD);
                 g2.fillRect(0, 1, getWidth(), getHeight() - 2);
             }
             int iconX = folded() ? (getWidth() - entry.icon().getIconWidth()) / 2 : 8;
             int iconY = (getHeight() - entry.icon().getIconHeight()) / 2;
-            if (on) paintTinted(g2, entry.icon(), iconX, iconY, Theme.SEL_TEXT);
+            if (on && !Theme.original()) paintTinted(g2, entry.icon(), iconX, iconY, Theme.SEL_TEXT);
             else entry.icon().paintIcon(this, g2, iconX, iconY);
             if (!folded()) {
                 g2.setFont(on ? Theme.bold(13f) : Theme.text(13f));
@@ -254,7 +257,7 @@ final class SidePanel extends JPanel {
                 String count = String.valueOf(entry.count());
                 g2.setFont(Theme.mono(11f));
                 int countW = g2.getFontMetrics().stringWidth(count);
-                g2.setColor(on ? Theme.SEL_TEXT : Theme.MUTED);
+                g2.setColor(on && !Theme.original() ? Theme.SEL_TEXT : Theme.MUTED);
                 g2.drawString(count, getWidth() - 8 - countW, base);
                 g2.setFont(on ? Theme.bold(13f) : Theme.text(13f));
                 g2.setColor(on ? Theme.SEL_TEXT : Theme.TEXT);
