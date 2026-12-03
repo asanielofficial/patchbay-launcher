@@ -73,13 +73,17 @@ Full rules, the list of categories, a checklist and a ready-made prompt for an A
 | Patchbay versions, devices, cache, settings | `~/Library/Application Support/PatchbayLauncher/` | `%LOCALAPPDATA%\PatchbayLauncher\` | `~/.local/share/PatchbayLauncher/` |
 | Patchbay's own settings (read and updated) | `~/Library/Application Support/BML/` | `%LOCALAPPDATA%\BML\` | `~/.config/bml/` |
 
+## Classic Look
+
+The theming is ported from [Classic Look](https://github.com/asanielofficial/Classic-Look), GPL-3.0 ([LICENSE-CLASSIC-LOOK](LICENSE-CLASSIC-LOOK)). The launcher's own code is MIT ([LICENSE](LICENSE)).
+
 ## Fonts
 
 The launcher bundles [Inter](https://rsms.me/inter/) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/), both under the SIL Open Font License 1.1 (`res/fonts/`).
 
 ## Building
 
-Requires JDK 21. MinGW-w64 (`x86_64-w64-mingw32-gcc`) is optional, for the Windows `.exe`.
+Requires JDK 21. The Windows `.exe` needs MinGW-w64 (`x86_64-w64-mingw32-gcc`), or else clang with lld and the LLVM tools, which use the declarations in `windows/nosdk/`; without either it is skipped.
 
 ```sh
 ./build.sh                    # build/launcher.jar, macOS .zip, Linux .tar.gz, Windows .zip

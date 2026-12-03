@@ -4,7 +4,7 @@
 #   build/Patchbay-Launcher-<version>-macos.zip     Patchbay Launcher.app
 #   build/Patchbay-Launcher-<version>-linux.tar.gz  patchbay-launcher script + app/launcher.jar
 #   build/Patchbay-Launcher-<version>-windows.zip   Patchbay Launcher.exe + app/launcher.jar
-#                                                   (only when MinGW-w64 is installed)
+#                                                   (with MinGW-w64, or clang and lld)
 # The nicer macOS disk image is made on a Mac with macos/build-dmg.command, after this script.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -23,7 +23,7 @@ for f in discord.png github.png; do [ -f "res/$f" ] && cp "res/$f" "$OUT/classes
 mkdir -p "$OUT/classes/fonts" && cp res/fonts/* "$OUT/classes/fonts/"
 mkdir -p "$OUT/classes/icons" && cp res/icons/*.png "$OUT/classes/icons/"
 mkdir -p "$OUT/classes/guide" && cp res/guide/*.md "$OUT/classes/guide/"
-cp CHANGELOG.md res/themes.json "$OUT/classes/"
+cp CHANGELOG.md res/themes.json LICENSE LICENSE-CLASSIC-LOOK "$OUT/classes/"
 jar cfm "$OUT/launcher.jar" manifest.txt -C "$OUT/classes" .
 echo "  launcher.jar"
 
@@ -47,16 +47,37 @@ tar -C "$OUT/linux" --owner=0 --group=0 -czf "$OUT/Patchbay-Launcher-$VERSION-li
   || tar -C "$OUT/linux" -czf "$OUT/Patchbay-Launcher-$VERSION-linux.tar.gz" Patchbay-Launcher
 echo "  Patchbay-Launcher-$VERSION-linux.tar.gz"
 
-# 4. Windows .exe (cross-compiled with MinGW-w64)
+# 4. Windows .exe: with MinGW-w64, or else with clang and lld and the declarations in windows/nosdk/
+WIN="$OUT/win/Patchbay Launcher"
+exe=
 if command -v x86_64-w64-mingw32-gcc >/dev/null 2>&1; then
-  WIN="$OUT/win/Patchbay Launcher"
   mkdir -p "$WIN/app"
   (cd windows && x86_64-w64-mingw32-windres resources.rc -O coff -o "../$OUT/win/resources.o")
   x86_64-w64-mingw32-gcc -municode -mwindows -O2 -s windows/launcher.c "$OUT/win/resources.o" -o "$WIN/Patchbay Launcher.exe"
+  exe=yes
+elif command -v clang >/dev/null && command -v lld-link >/dev/null && command -v llvm-dlltool >/dev/null && command -v llvm-rc >/dev/null; then
+  mkdir -p "$WIN/app" "$OUT/win/obj"
+  OBJ="$PWD/$OUT/win/obj"
+  CC="clang --target=x86_64-pc-windows-msvc -nostdlibinc -Iwindows/nosdk"
+  for c in windows/launcher.c windows/nosdk/start.c; do
+    $CC -O2 -fno-stack-protector -mno-stack-arg-probe -Wall -Werror -c "$c" -o "$OBJ/$(basename "$c" .c).obj"
+  done
+  for lib in kernel32 user32 msvcrt; do
+    llvm-dlltool -m i386:x86-64 -d "windows/nosdk/$lib.def" -l "$OBJ/$lib.lib"
+  done
+  $CC -E -P -xc -DRC_INVOKED windows/resources.rc -o "$OBJ/resources.rc"
+  (cd windows && llvm-rc /no-preprocess /FO "$OBJ/resources.res" "$OBJ/resources.rc")
+  # the whole stack is committed up front, so large frames need no stack probe (__chkstk)
+  lld-link /nologo /machine:x64 /subsystem:windows /entry:start /nodefaultlib /stack:1048576,1048576 \
+    "/out:$WIN/Patchbay Launcher.exe" "$OBJ/launcher.obj" "$OBJ/start.obj" "$OBJ/resources.res" \
+    "$OBJ/kernel32.lib" "$OBJ/user32.lib" "$OBJ/msvcrt.lib"
+  exe=yes
+fi
+if [ -n "$exe" ]; then
   cp "$OUT/launcher.jar" "$WIN/app/launcher.jar"
-  cp windows/README.txt windows/PRZECZYTAJ.txt "$WIN/"
+  cp windows/README.txt windows/PRZECZYTAJ.txt LICENSE LICENSE-CLASSIC-LOOK "$WIN/"
   (cd "$OUT/win" && zip -qr -X "../Patchbay-Launcher-$VERSION-windows.zip" "Patchbay Launcher")
   echo "  Patchbay-Launcher-$VERSION-windows.zip"
 else
-  echo "  (Windows skipped: x86_64-w64-mingw32-gcc not found)"
+  echo "  (Windows skipped: neither MinGW-w64 nor clang + lld found)"
 fi

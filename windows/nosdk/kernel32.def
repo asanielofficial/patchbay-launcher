@@ -1,0 +1,12 @@
+LIBRARY kernel32.dll
+EXPORTS
+GetFileAttributesW
+GetUserDefaultUILanguage
+GetEnvironmentVariableW
+CreateDirectoryW
+CreateFileW
+GetModuleFileNameW
+CreateProcessW
+GetLastError
+CloseHandle
+ExitProcess
