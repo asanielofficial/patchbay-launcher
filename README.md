@@ -20,7 +20,7 @@ Get the latest version from [Releases](../../releases). File names carry both ve
 |---|---|---|
 | macOS | `-macos.zip` | Unzip and drag the app to Applications. If macOS blocks it, open **System Settings → Privacy & Security** and click **Open Anyway**. |
 | Linux x64 (**beta**) | `-linux.tar.gz` | `tar -xzf` it, then run `Patchbay-Xtended/patchbay-xtended`. Needs Bitwig from bitwig.com (`/opt/bitwig-studio`); with Bitwig from Flathub, install a Java 21 runtime (not "headless"). |
-| Windows | not in releases yet | Build it yourself with MinGW-w64 (see Building). |
+| Windows 10/11 x64 (**not yet tested**) | `-windows.zip` | Unpack the whole ZIP, then run `Patchbay Xtended.exe`. If "Windows protected your PC" appears, click **More info → Run anyway**. |
 
 The app is not signed (no Apple Developer ID, no Windows code-signing certificate), which is why the system asks once.
 
@@ -83,7 +83,7 @@ The launcher bundles [Inter](https://rsms.me/inter/) and [JetBrains Mono](https:
 
 ## Building
 
-Requires JDK 21. MinGW-w64 (`x86_64-w64-mingw32-gcc`) is optional, for the Windows `.exe`.
+Requires JDK 21. The Windows `.exe` needs MinGW-w64 (`x86_64-w64-mingw32-gcc`), or else clang with lld and the LLVM tools, which use the declarations in `windows/nosdk/`; without either it is skipped.
 
 ```sh
 ./build.sh                    # build/launcher.jar, macOS .zip, Linux .tar.gz, Windows .zip

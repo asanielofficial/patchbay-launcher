@@ -4,7 +4,7 @@
 #   build/Patchbay-Xtended-<xtended>-launcher-<version>-macos.zip     Patchbay Xtended.app
 #   build/Patchbay-Xtended-<xtended>-launcher-<version>-linux.tar.gz  patchbay-xtended script + app/launcher.jar
 #   build/Patchbay-Xtended-<xtended>-launcher-<version>-windows.zip   Patchbay Xtended.exe + app/launcher.jar
-#                                                   (only when MinGW-w64 is installed)
+#                                                   (with MinGW-w64, or clang and lld)
 # The nicer macOS disk image is made on a Mac with macos/build-dmg.command, after this script.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -49,16 +49,37 @@ tar -C "$OUT/linux" --owner=0 --group=0 -czf "$OUT/$NAME-linux.tar.gz" Patchbay-
   || tar -C "$OUT/linux" -czf "$OUT/$NAME-linux.tar.gz" Patchbay-Xtended
 echo "  $NAME-linux.tar.gz"
 
-# 4. Windows .exe (cross-compiled with MinGW-w64)
+# 4. Windows .exe: with MinGW-w64, or else with clang and lld and the declarations in windows/nosdk/
+WIN="$OUT/win/Patchbay Xtended"
+exe=
 if command -v x86_64-w64-mingw32-gcc >/dev/null 2>&1; then
-  WIN="$OUT/win/Patchbay Xtended"
   mkdir -p "$WIN/app"
   (cd windows && x86_64-w64-mingw32-windres resources.rc -O coff -o "../$OUT/win/resources.o")
   x86_64-w64-mingw32-gcc -municode -mwindows -O2 -s windows/launcher.c "$OUT/win/resources.o" -o "$WIN/Patchbay Xtended.exe"
+  exe=yes
+elif command -v clang >/dev/null && command -v lld-link >/dev/null && command -v llvm-dlltool >/dev/null && command -v llvm-rc >/dev/null; then
+  mkdir -p "$WIN/app" "$OUT/win/obj"
+  OBJ="$PWD/$OUT/win/obj"
+  CC="clang --target=x86_64-pc-windows-msvc -nostdlibinc -Iwindows/nosdk"
+  for c in windows/launcher.c windows/nosdk/start.c; do
+    $CC -O2 -fno-stack-protector -mno-stack-arg-probe -Wall -Werror -c "$c" -o "$OBJ/$(basename "$c" .c).obj"
+  done
+  for lib in kernel32 user32 msvcrt; do
+    llvm-dlltool -m i386:x86-64 -d "windows/nosdk/$lib.def" -l "$OBJ/$lib.lib"
+  done
+  $CC -E -P -xc -DRC_INVOKED windows/resources.rc -o "$OBJ/resources.rc"
+  (cd windows && llvm-rc /no-preprocess /FO "$OBJ/resources.res" "$OBJ/resources.rc")
+  # the whole stack is committed up front, so large frames need no stack probe (__chkstk)
+  lld-link /nologo /machine:x64 /subsystem:windows /entry:start /nodefaultlib /stack:1048576,1048576 \
+    "/out:$WIN/Patchbay Xtended.exe" "$OBJ/launcher.obj" "$OBJ/start.obj" "$OBJ/resources.res" \
+    "$OBJ/kernel32.lib" "$OBJ/user32.lib" "$OBJ/msvcrt.lib"
+  exe=yes
+fi
+if [ -n "$exe" ]; then
   cp "$OUT/launcher.jar" "$WIN/app/launcher.jar"
-  cp windows/README.txt windows/PRZECZYTAJ.txt "$WIN/"
+  cp windows/README.txt windows/PRZECZYTAJ.txt LICENSE LICENSE-CLASSIC-LOOK "$WIN/"
   (cd "$OUT/win" && zip -qr -X "../$NAME-windows.zip" "Patchbay Xtended")
   echo "  $NAME-windows.zip"
 else
-  echo "  (Windows skipped: x86_64-w64-mingw32-gcc not found)"
+  echo "  (Windows skipped: neither MinGW-w64 nor clang + lld found)"
 fi
