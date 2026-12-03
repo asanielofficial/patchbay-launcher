@@ -2,7 +2,7 @@
 
 # Patchbay Launcher
 
-> This is a fork of [arius77R/patchbay-launcher](https://github.com/arius77R/patchbay-launcher) with the [Classic Look](https://github.com/asanielofficial/Classic-Look) theming. It updates itself from this fork's releases. The screenshots below show the original look.
+> This is a fork of [arius77R/patchbay-launcher](https://github.com/arius77R/patchbay-launcher) with the [Classic Look](https://github.com/asanielofficial/Classic-Look) theming. It updates itself from this fork's releases. The screenshots show the default look (Windows Classic, light) on Linux with sample data.
 
 A small desktop app for macOS, Windows and Linux that installs, updates and starts [Patchbay](https://github.com/shaboogen-dev/Patchbay), the mod loader for Bitwig Studio, without Terminal or a console window. It also downloads and updates mods, devices and themes from GitHub.
 
