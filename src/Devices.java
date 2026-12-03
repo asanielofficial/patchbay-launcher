@@ -871,7 +871,7 @@ final class Devices {
             if (!PatchbayLauncher.bitwigRunning()) return true;
             JOptionPane.showMessageDialog(this,
                 PatchbayLauncher.t("Zamknij Bitwig Studio, a potem spróbuj ponownie.", "Quit Bitwig Studio, then try again."),
-                "Patchbay Xtended", JOptionPane.WARNING_MESSAGE);
+                "Patchbay Launcher", JOptionPane.WARNING_MESSAGE);
             return false;
         }
 
@@ -935,7 +935,7 @@ final class Devices {
             int pick = JOptionPane.showOptionDialog(this, Theme.message(PatchbayLauncher.t("Autor wycofał z powodu problemów:", "The author withdrew because of problems:") + why
                     + "\n\n" + PatchbayLauncher.t("Wyłączyć teraz? Pliki zostaną na dysku, możesz je potem włączyć albo odinstalować.",
                         "Switch off now? The files stay on disk; you can switch them on or uninstall them later.")),
-                "Patchbay Xtended", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE, null, choice, choice[0]);
+                "Patchbay Launcher", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE, null, choice, choice[0]);
             if (pick == 0) switchDevices(pulled, false);
         }
 
@@ -946,7 +946,7 @@ final class Devices {
                 for (Item item : chosen) checked.remove(key(item));
                 status.setText((on ? PatchbayLauncher.t("Włączono: ", "Switched on: ") : PatchbayLauncher.t("Wyłączono: ", "Switched off: ")) + named(chosen));
             } catch (IOException ex) {
-                JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Xtended", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Launcher", JOptionPane.ERROR_MESSAGE);
             }
             rebuild();
         }
@@ -957,7 +957,7 @@ final class Devices {
                 + PatchbayLauncher.t("Pliki zostaną usunięte z dysku. Żeby przywrócić urządzenie, trzeba je pobrać ponownie. Żeby tylko go nie pokazywać, wybierz Wyłącz.",
                     "The files are deleted from disk. To bring a device back, download it again. To only hide it, choose Switch off.");
             String remove = PatchbayLauncher.t("Odinstaluj", "Uninstall"), cancel = PatchbayLauncher.t("Anuluj", "Cancel");
-            if (JOptionPane.showOptionDialog(this, Theme.message(question), "Patchbay Xtended", JOptionPane.DEFAULT_OPTION, JOptionPane.WARNING_MESSAGE,
+            if (JOptionPane.showOptionDialog(this, Theme.message(question), "Patchbay Launcher", JOptionPane.DEFAULT_OPTION, JOptionPane.WARNING_MESSAGE,
                     null, new String[] { remove, cancel }, cancel) != 0) return;
             try {
                 for (Item item : chosen) Devices.remove(item);
@@ -965,7 +965,7 @@ final class Devices {
                 register(foldersFor(visible(items, build())));
                 status.setText(PatchbayLauncher.t("Odinstalowano: ", "Uninstalled: ") + named(chosen));
             } catch (IOException ex) {
-                JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Xtended", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Launcher", JOptionPane.ERROR_MESSAGE);
             }
             rebuild();
         }
@@ -998,7 +998,7 @@ final class Devices {
                     SwingUtilities.invokeLater(() -> {
                         setBusy(false, "");
                         rebuild();
-                        JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Xtended", JOptionPane.ERROR_MESSAGE);
+                        JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Launcher", JOptionPane.ERROR_MESSAGE);
                     });
                 }
             }, "devices-install").start();

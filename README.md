@@ -1,26 +1,26 @@
-<p align="center"><img src="icon/patchbay-launcher.svg" width="128" alt="Patchbay Xtended icon"></p>
+<p align="center"><img src="icon/patchbay-launcher.svg" width="128" alt="Patchbay Launcher icon"></p>
 
-# Patchbay Xtended
+# Patchbay Launcher
+
+> This is a fork of [arius77R/patchbay-launcher](https://github.com/arius77R/patchbay-launcher) with the [Classic Look](https://github.com/asanielofficial/Classic-Look) theming. It updates itself from this fork's releases. The screenshots show the default look (Windows Classic, light) on Linux with sample data.
 
 A small desktop app for macOS, Windows and Linux that installs, updates and starts [Patchbay](https://github.com/shaboogen-dev/Patchbay), the mod loader for Bitwig Studio, without Terminal or a console window. It also downloads and updates mods, devices and themes from GitHub.
 
-**Version 1.0.0**, built on Patchbay Launcher **0.9.10**.
-
-> **An unofficial fork of [Patchbay Launcher](https://github.com/arius77R/patchbay-launcher) by [Marius R (arius77R)](https://github.com/arius77R)**, with the [Classic Look](https://github.com/asanielofficial/Classic-Look) theming. It is not made or supported by Marius R, the authors of Patchbay, the mods or the devices it downloads, nor by Bitwig GmbH. **Questions and problems go to this repository's [Issues](../../issues).** Bitwig and Bitwig Studio are trademarks of Bitwig GmbH.
+> **Unofficial, made and supported by [Marius R (arius77R)](https://github.com/arius77R).** Patchbay Launcher is a separate project from Patchbay: it is not made by the authors of Patchbay, the mods or the devices it downloads, nor by Bitwig GmbH. **Questions and problems with the launcher go to this repository's [Issues](../../issues)**, not to Patchbay. Bitwig and Bitwig Studio are trademarks of Bitwig GmbH.
 >
-> **Beta.** Patchbay itself is not at 1.0 yet and some of what the app relies on (release file names, the mods folder layout) may still change. The screenshots show the default look (Windows Classic, light) on Linux with sample data.
+> **Beta.** Patchbay itself is not at 1.0 yet and some of what the launcher relies on (release file names, the mods folder layout) may still change. The launcher will follow those changes.
 
 <p align="center"><img src="docs/screenshots/mods.png" width="820" alt="Browse, Mods: categories, catalogue with checkboxes, status and details"></p>
 
 ## Download
 
-Get the latest version from [Releases](../../releases). File names carry both versions: `Patchbay-Xtended-<xtended>-launcher-<launcher>-<system>`.
+Get the latest version from [Releases](../../releases):
 
-| System | File ends in | First start |
+| System | File | First start |
 |---|---|---|
-| macOS | `-macos.zip` | Unzip and drag the app to Applications. If macOS blocks it, open **System Settings → Privacy & Security** and click **Open Anyway**. |
-| Linux x64 (**beta**) | `-linux.tar.gz` | `tar -xzf` it, then run `Patchbay-Xtended/patchbay-xtended`. Needs Bitwig from bitwig.com (`/opt/bitwig-studio`); with Bitwig from Flathub, install a Java 21 runtime (not "headless"). |
-| Windows 10/11 x64 (**not yet tested**) | `-windows.zip` | Unpack the whole ZIP, then run `Patchbay Xtended.exe`. If "Windows protected your PC" appears, click **More info → Run anyway**. |
+| macOS (tested on macOS 27.2 on Apple M6 and macOS 26 Tahoe on Intel) | `Patchbay-Launcher-<version>-macos.dmg` | Drag the app to Applications. If macOS blocks it, open **System Settings → Privacy & Security** and click **Open Anyway**. |
+| Windows 10 / 11, 64-bit (tested on Windows 10) | `Patchbay-Launcher-<version>-windows.zip` | Unzip, open the `Patchbay Launcher` folder and start `Patchbay Launcher.exe`. If SmartScreen appears, click **More info → Run anyway**. |
+| Linux x64 (**beta, testers wanted**) | `Patchbay-Launcher-<version>-linux.tar.gz` | `tar -xzf` it, then run `Patchbay-Launcher/patchbay-launcher`. The launcher offers to add itself to the applications menu. Needs Bitwig from bitwig.com (`/opt/bitwig-studio`); with Bitwig from Flathub, install a Java 21 runtime (not "headless"). |
 
 The app is not signed (no Apple Developer ID, no Windows code-signing certificate), which is why the system asks once.
 
@@ -29,8 +29,8 @@ The app is not signed (no Apple Developer ID, no Windows code-signing certificat
 Windows Security (Defender) may wrongly flag the launcher or Patchbay: neither is signed, and both start Java and change program files when they update. If it quarantines or blocks them:
 
 1. **Get it back:** Windows Security → **Virus & threat protection → Protection history**, open the entry and choose **Actions → Restore** (or **Allow on device**).
-2. **Keep it from happening again:** Virus & threat protection → **Manage settings → Exclusions → Add or remove exclusions → Add an exclusion → Folder**, and add the `Patchbay Xtended` folder and `%LOCALAPPDATA%\PatchbayLauncher` (where the launcher keeps Patchbay).
-3. **If Ransomware protection is on** (Controlled folder access) and blocks saving: Virus & threat protection → **Ransomware protection → Allow an app through Controlled folder access**, and add `Patchbay Xtended.exe` and Bitwig's `javaw.exe`.
+2. **Keep it from happening again:** Virus & threat protection → **Manage settings → Exclusions → Add or remove exclusions → Add an exclusion → Folder**, and add the `Patchbay Launcher` folder and `%LOCALAPPDATA%\PatchbayLauncher` (where the launcher keeps Patchbay).
+3. **If Ransomware protection is on** (Controlled folder access) and blocks saving: Virus & threat protection → **Ransomware protection → Allow an app through Controlled folder access**, and add `Patchbay Launcher.exe` and Bitwig's `javaw.exe`.
 4. **Smart App Control** (Windows 11) can also block an unsigned app. Turning it off (App & browser control → Smart App Control) is a last resort: on a Windows 11 without recent updates it can only be turned back on by reinstalling Windows.
 5. **Report the false positive** to Microsoft at [microsoft.com/wdsi/filesubmission](https://www.microsoft.com/en-us/wdsi/filesubmission), so the next update stops flagging it.
 
@@ -44,7 +44,7 @@ Windows Security (Defender) may wrongly flag the launcher or Patchbay: neither i
 - **Devices:** `.bwdevice`, `.bwmodulator` and `.bwmodule` files, picked for your Bitwig version, checked against GitHub and added to Patchbay's Device Folders. The same Show, Author, Search, ON and OFF as in Mods.
 - **Themes:** `.bte` colour themes for Patchbay's **Framework: Themes**, with a preview, installed into the active Patchbay's `components/` folder. "Use this theme" picks it in Patchbay's settings (Patchbay must be closed); restart Bitwig from Patchbay to see it.
 - **Sources:** built-in and your own GitHub repositories for Patchbay, mods, devices and themes; switch them on and off, add, edit, remove. **Source list** finds repositories by topic (`patchbay-mod`, `patchbay-devices`, `patchbay-themes`), **Recommended** shows the list in [arius77R/bitwig-mods-list](https://github.com/arius77R/bitwig-mods-list).
-- **Updates itself:** shows when a new Patchbay Xtended release is out and installs it with one click.
+- **Updates itself:** shows when a new Patchbay Launcher release is out and installs it with one click (from 0.9.3 on).
 - **Connection lamp and progress:** a lamp on the bottom bar shows whether GitHub answers, is offline or holds requests back (with the time they come back); a thin line under it shows loading and how far an install got.
 - **Look:** [Classic Look](https://github.com/asanielofficial/Classic-Look). Mode (light, dark), Theme (Windows Classic, Luna, Aero) and Color are separate settings, in the **Options** menu and under Settings; the sun and moon on the bottom bar switch the mode.
 - **Languages:** English, Deutsch, Français, Polski. Other system languages use English.
@@ -73,17 +73,13 @@ Full rules, the list of categories, a checklist and a ready-made prompt for an A
 | Patchbay versions, devices, cache, settings | `~/Library/Application Support/PatchbayLauncher/` | `%LOCALAPPDATA%\PatchbayLauncher\` | `~/.local/share/PatchbayLauncher/` |
 | Patchbay's own settings (read and updated) | `~/Library/Application Support/BML/` | `%LOCALAPPDATA%\BML\` | `~/.config/bml/` |
 
-## Licences
-
-Patchbay Launcher's code is MIT, © arius77R ([LICENSE](LICENSE)). The theming is ported from [Classic Look](https://github.com/asanielofficial/Classic-Look), GPL-3.0 ([LICENSE-CLASSIC-LOOK](LICENSE-CLASSIC-LOOK)).
-
 ## Fonts
 
 The launcher bundles [Inter](https://rsms.me/inter/) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/), both under the SIL Open Font License 1.1 (`res/fonts/`).
 
 ## Building
 
-Requires JDK 21. The Windows `.exe` needs MinGW-w64 (`x86_64-w64-mingw32-gcc`), or else clang with lld and the LLVM tools, which use the declarations in `windows/nosdk/`; without either it is skipped.
+Requires JDK 21. MinGW-w64 (`x86_64-w64-mingw32-gcc`) is optional, for the Windows `.exe`.
 
 ```sh
 ./build.sh                    # build/launcher.jar, macOS .zip, Linux .tar.gz, Windows .zip
@@ -96,7 +92,7 @@ macos/build-dmg.command       # on a Mac, after build.sh: build/…-macos.dmg
 | `macos/app/` | The `.app` bundle without `launcher.jar`; its start script finds Java inside `Bitwig Studio.app`. |
 | `macos/dmg/` | Disk image background and install note. |
 | `linux/` | The Linux start script (finds Java the way Patchbay's `loader/platform.sh` does, Bitwig's own first) and its README. |
-| `windows/` | `Patchbay Xtended.exe` source (C): finds `javaw.exe` from Bitwig the way Patchbay's `find-java.cmd` does, then starts `app\launcher.jar` without a console. |
+| `windows/` | `Patchbay Launcher.exe` source (C): finds `javaw.exe` from Bitwig the way Patchbay's `find-java.cmd` does, then starts `app\launcher.jar` without a console. |
 | `icon/` | The app icon (SVG). |
 | `test/fixtures/` | Sample GitHub API responses for the offline self-test. |
 
@@ -108,3 +104,7 @@ java -Dlauncher.data=<empty dir> -Dlauncher.bmlsettings=<empty dir> \
 ```
 
 Add `-Dlauncher.os=mac`, `windows` or `linux` (with that system's Patchbay ZIP) to test each system's code paths on any system.
+
+## License
+
+[MIT](LICENSE)

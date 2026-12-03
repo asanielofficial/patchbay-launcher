@@ -1,14 +1,5 @@
 # Changelog
 
-## Xtended 1.0.0
-
-First release of Patchbay Xtended, a fork of Patchbay Launcher 0.9.10.
-
-- **New name:** Patchbay Xtended, with its own version next to the launcher's.
-- **Classic Look:** Windows Classic, Luna (XP style) and Aero (7 style), light or dark, with a choice of colour, in the Options menu and under Settings.
-- **Updates and support** come from the Patchbay Xtended repository. The Discord button stays.
-- Your installed Patchbay, mods and settings from Patchbay Launcher are used as they are.
-
 ## 0.9.10
 
 - **My gear and Browse:** the top bar is now Patchbay, My gear, Browse and Sources. **My gear** lists what you have installed (mods, devices, themes): switch on and off, update, uninstall. **Browse** lists everything your sources offer, with "+ get" on what you don't have yet. Each has Mods, Devices and Themes under it and remembers which you had open.

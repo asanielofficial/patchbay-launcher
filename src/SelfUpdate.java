@@ -27,7 +27,7 @@ final class SelfUpdate {
     static String assetSuffix() { return Platform.WINDOWS ? "-windows.zip" : Platform.LINUX ? "-linux.tar.gz" : "-macos.zip"; }
 
     /** The folder or app the package unpacks to. */
-    static String packageRoot() { return Platform.WINDOWS ? "Patchbay Xtended" : Platform.LINUX ? "Patchbay-Xtended" : "Patchbay Xtended.app"; }
+    static String packageRoot() { return Platform.WINDOWS ? "Patchbay Launcher" : Platform.LINUX ? "Patchbay-Launcher" : "Patchbay Launcher.app"; }
 
     /** The newest release from GitHub's /releases/latest answer, with this system's package; null without one. */
     static Release parse(String json) {
@@ -38,7 +38,7 @@ final class SelfUpdate {
         for (Object a : Mods.Json.array(root.get("assets"))) {
             Map<String, Object> asset = Mods.Json.object(a);
             String name = Mods.Json.text(asset, "name"), url = Mods.Json.text(asset, "browser_download_url");
-            if (name == null || url == null || !name.startsWith("Patchbay-Xtended-") || !name.endsWith(assetSuffix())) continue;
+            if (name == null || url == null || !name.startsWith("Patchbay-Launcher-") || !name.endsWith(assetSuffix())) continue;
             String digest = Mods.Json.text(asset, "digest");
             String sha = digest != null && digest.startsWith("sha256:") ? digest.substring(7).toLowerCase(Locale.ROOT) : null;
             return new Release(version, Mods.Json.text(root, "html_url"), url, sha, Mods.Json.text(root, "body"));
@@ -93,7 +93,7 @@ final class SelfUpdate {
         return parse(PatchbayLauncher.httpText("https://api.github.com/repos/" + REPO + "/releases/latest"));
     }
 
-    static boolean newer(Release r) { return r != null && PatchbayLauncher.compareVersions(r.version(), PatchbayLauncher.XTENDED) > 0; }
+    static boolean newer(Release r) { return r != null && PatchbayLauncher.compareVersions(r.version(), PatchbayLauncher.VERSION) > 0; }
 
     /** Where the running launcher is installed (its .app on macOS, its folder elsewhere); null when it runs from somewhere else. */
     static Path installRoot() {
@@ -105,7 +105,7 @@ final class SelfUpdate {
         }
     }
 
-    /** The install that holds this launcher.jar: Patchbay Xtended.app/Contents/Resources/ on macOS, &lt;folder&gt;/app/ elsewhere. */
+    /** The install that holds this launcher.jar: Patchbay Launcher.app/Contents/Resources/ on macOS, &lt;folder&gt;/app/ elsewhere. */
     static Path rootFor(Path jar) {
         if (jar == null || !jar.getFileName().toString().equals("launcher.jar")) return null;
         Path dir = jar.toAbsolutePath().normalize().getParent();
@@ -118,7 +118,7 @@ final class SelfUpdate {
         }
         if (dir == null || !dir.getFileName().toString().equals("app")) return null;
         Path root = dir.getParent();
-        String starter = Platform.WINDOWS ? "Patchbay Xtended.exe" : "patchbay-xtended";
+        String starter = Platform.WINDOWS ? "Patchbay Launcher.exe" : "patchbay-launcher";
         return root != null && Files.isRegularFile(root.resolve(starter)) ? root : null;
     }
 
@@ -136,7 +136,7 @@ final class SelfUpdate {
         if (parent == null || !Files.isWritable(parent))
             throw new IOException(PatchbayLauncher.t("Brak uprawnień do zapisu w folderze ", "No permission to write in the folder ") + parent
                 + PatchbayLauncher.t(". Pobierz nową wersję ze strony projektu.", ". Download the new version from the project page."));
-        Path stage = parent.resolve(".patchbay-xtended-update");
+        Path stage = parent.resolve(".patchbay-launcher-update");
         Themes.remove(stage);
         Files.createDirectories(stage);
         String name = r.url().substring(r.url().lastIndexOf('/') + 1);
@@ -211,9 +211,9 @@ final class SelfUpdate {
     static String unixScript(long pid, Path root, Path fresh, Path stage, Path failed) {
         Path old = root.resolveSibling(root.getFileName() + ".old-update");
         String start = Platform.MAC ? "/usr/bin/open " + sh(root)
-            : "nohup " + sh(root.resolve("patchbay-xtended")) + " >/dev/null 2>&1 &";
+            : "nohup " + sh(root.resolve("patchbay-launcher")) + " >/dev/null 2>&1 &";
         return "#!/bin/sh\n"
-            + "# Patchbay Xtended update: wait for the launcher to quit, then put the new copy in place.\n"
+            + "# Patchbay Launcher update: wait for the launcher to quit, then put the new copy in place.\n"
             + "cd " + sh(root.getParent()) + "\n"
             + "n=0\nwhile kill -0 " + pid + " 2>/dev/null && [ $n -lt 120 ]; do sleep 0.5; n=$((n+1)); done\n"
             + "rm -rf " + sh(old) + "\n"
@@ -234,7 +234,7 @@ final class SelfUpdate {
     static String windowsScript(long pid, Path root, Path fresh, Path stage, Path failed) {
         String oldName = root.getFileName() + ".old-update";
         Path old = root.resolveSibling(oldName);
-        return "# Patchbay Xtended update: wait for the launcher to quit, then put the new copy in place.\r\n"
+        return "# Patchbay Launcher update: wait for the launcher to quit, then put the new copy in place.\r\n"
             + "Set-Location -LiteralPath " + ps(root.getParent()) + "\r\n"
             + "try { Wait-Process -Id " + pid + " -Timeout 60 -ErrorAction Stop } catch { }\r\n"
             + "Start-Sleep -Milliseconds 700\r\n"
@@ -251,7 +251,7 @@ final class SelfUpdate {
             + "} else { $fail = 'could not move the old copy: ' + $why }\r\n"
             + "if ($fail) { $fail; Set-Content -LiteralPath " + ps(failed) + " -Value $fail -Encoding UTF8 }\r\n"
             + "Remove-Item -LiteralPath " + ps(stage) + " -Recurse -Force -ErrorAction SilentlyContinue\r\n"
-            + "Start-Process -FilePath " + ps(root.resolve("Patchbay Xtended.exe")) + " -WorkingDirectory " + ps(root) + "\r\n";
+            + "Start-Process -FilePath " + ps(root.resolve("Patchbay Launcher.exe")) + " -WorkingDirectory " + ps(root) + "\r\n";
     }
 
     static String sha256(Path file) throws IOException {

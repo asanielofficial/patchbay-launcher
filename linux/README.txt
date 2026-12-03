@@ -1,4 +1,4 @@
-Patchbay Xtended 1.0.0 (launcher 0.9.10) for Linux (beta)
+Patchbay Launcher 0.9.3 for Linux (beta)
 ========================================
 
 Installs, updates and starts Patchbay (the mod loader for Bitwig Studio) and
@@ -17,10 +17,10 @@ Requirements
 
 Install
 1. Unpack the archive anywhere, for example into your home folder:
-     tar -xzf Patchbay-Xtended-1.0.0-launcher-0.9.10-linux.tar.gz
-2. Start it: double-click "patchbay-xtended" in the folder (choose "Run" if
+     tar -xzf Patchbay-Launcher-0.9.3-linux.tar.gz
+2. Start it: double-click "patchbay-launcher" in the folder (choose "Run" if
    asked), or in a terminal:
-     ./Patchbay-Xtended/patchbay-xtended
+     ./Patchbay-Launcher/patchbay-launcher
 3. The first time, the launcher offers to add itself to the applications menu.
 4. In the Patchbay section pick a version and click "Install".
 
@@ -28,10 +28,10 @@ Where things are
 - Patchbay, mods and devices: ~/.local/share/PatchbayLauncher
 - The launcher's log: ~/.local/share/PatchbayLauncher/logs/launcher.log
 - Patchbay's own settings: ~/.config/bml
-- Menu entry: ~/.local/share/applications/patchbay-xtended.desktop
+- Menu entry: ~/.local/share/applications/patchbay-launcher.desktop
 
 Uninstall
-- Delete the Patchbay-Xtended folder, ~/.local/share/PatchbayLauncher and the
+- Delete the Patchbay-Launcher folder, ~/.local/share/PatchbayLauncher and the
   menu entry above.
 
 Good to know
@@ -40,7 +40,7 @@ Good to know
 - Mods and devices are code that runs inside Bitwig. Only add sources you trust.
 
 Support
-- Patchbay Xtended is an unofficial fork of Patchbay Launcher by Marius R,
-  separate from Patchbay. Please report problems at
-  https://github.com/asanielofficial/patchbay-launcher/issues
-  (or "Report a problem" in the app), not to Marius R or Patchbay's authors.
+- Patchbay Launcher is an unofficial project made and supported by Marius R,
+  separate from Patchbay. Please report problems with the launcher at
+  https://github.com/arius77R/patchbay-launcher/issues
+  (or "Report a problem" in the app), not to the authors of Patchbay.

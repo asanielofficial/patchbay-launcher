@@ -983,7 +983,7 @@ final class Mods {
             int pick = JOptionPane.showOptionDialog(this, Theme.message(PatchbayLauncher.t("Autor wycofał z powodu problemów:", "The author withdrew because of problems:") + why
                     + "\n\n" + PatchbayLauncher.t("Wyłączyć teraz? Pliki zostaną na dysku, możesz je potem włączyć albo odinstalować.",
                         "Switch off now? The files stay on disk; you can switch them on or uninstall them later.")),
-                "Patchbay Xtended", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE, null, choice, choice[0]);
+                "Patchbay Launcher", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE, null, choice, choice[0]);
             if (pick == 0) switchMods(pulled, false);
         }
 
@@ -1182,7 +1182,7 @@ final class Mods {
                     int answer = JOptionPane.showConfirmDialog(this, PatchbayLauncher.t(
                             "Ten mod nie uruchomi się na Twoim Bitwigu, a Patchbay pokaże go jako niedostępny. Zainstalować mimo to?",
                             "This mod won't run on your Bitwig, and Patchbay will show it as not available. Install it anyway?"),
-                        "Patchbay Xtended", JOptionPane.OK_CANCEL_OPTION, JOptionPane.WARNING_MESSAGE);
+                        "Patchbay Launcher", JOptionPane.OK_CANCEL_OPTION, JOptionPane.WARNING_MESSAGE);
                     if (answer == JOptionPane.OK_OPTION) installRows(List.of(row));
                 });
                 south.add(anyway);
@@ -1438,7 +1438,7 @@ final class Mods {
             JOptionPane.showMessageDialog(this,
                 PatchbayLauncher.t("Zamknij Bitwig Studio i okno Patchbay, a potem spróbuj ponownie.",
                     "Quit Bitwig Studio and the Patchbay window, then try again."),
-                "Patchbay Xtended", JOptionPane.WARNING_MESSAGE);
+                "Patchbay Launcher", JOptionPane.WARNING_MESSAGE);
             return false;
         }
 
@@ -1470,7 +1470,7 @@ final class Mods {
             if (!on) {
                 String warning = neededWarning(chosen), parts = patchbayWarning(chosen);
                 if (!(warning + parts).isEmpty() && JOptionPane.showConfirmDialog(this, Theme.message(parts + PatchbayLauncher.t("Wyłączyć ", "Switch off ") + named(chosen) + "?" + warning),
-                        "Patchbay Xtended", JOptionPane.OK_CANCEL_OPTION, JOptionPane.WARNING_MESSAGE) != JOptionPane.OK_OPTION) return;
+                        "Patchbay Launcher", JOptionPane.OK_CANCEL_OPTION, JOptionPane.WARNING_MESSAGE) != JOptionPane.OK_OPTION) return;
             }
             try {
                 for (Row r : chosen) Mods.setEnabled(r.id(), on);
@@ -1479,7 +1479,7 @@ final class Mods {
                 status.setText((on ? PatchbayLauncher.t("Włączono: ", "Switched on: ") : PatchbayLauncher.t("Wyłączono: ", "Switched off: ")) + named(chosen));
             } catch (IOException ex) {
                 rebuild();
-                JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Xtended", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Launcher", JOptionPane.ERROR_MESSAGE);
             }
         }
 
@@ -1490,7 +1490,7 @@ final class Mods {
                     "The files are deleted from disk. To bring a mod back, install it again. To only stop loading it, choose Switch off.")
                 + neededWarning(chosen);
             String remove = PatchbayLauncher.t("Odinstaluj", "Uninstall"), cancel = PatchbayLauncher.t("Anuluj", "Cancel");
-            if (JOptionPane.showOptionDialog(this, Theme.message(question), "Patchbay Xtended", JOptionPane.DEFAULT_OPTION, JOptionPane.WARNING_MESSAGE,
+            if (JOptionPane.showOptionDialog(this, Theme.message(question), "Patchbay Launcher", JOptionPane.DEFAULT_OPTION, JOptionPane.WARNING_MESSAGE,
                     null, new String[] { remove, cancel }, cancel) != 0) return;
             try {
                 for (Row r : chosen) uninstall(r.id(), modsDir());
@@ -1499,7 +1499,7 @@ final class Mods {
                 status.setText(PatchbayLauncher.t("Odinstalowano: ", "Uninstalled: ") + named(chosen));
             } catch (IOException ex) {
                 rebuild();
-                JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Xtended", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Launcher", JOptionPane.ERROR_MESSAGE);
             }
         }
 
@@ -1526,13 +1526,13 @@ final class Mods {
                         rebuild();
                         setBusy(false, PatchbayLauncher.t("Gotowe. Włącz mody w oknie Patchbay i kliknij Load.", "Done. Tick the mods in the Patchbay window and click Load."));
                         if (!notes.isEmpty())
-                            JOptionPane.showMessageDialog(this, String.join("\n", notes), "Patchbay Xtended", JOptionPane.WARNING_MESSAGE);
+                            JOptionPane.showMessageDialog(this, String.join("\n", notes), "Patchbay Launcher", JOptionPane.WARNING_MESSAGE);
                     });
                 } catch (Exception ex) {
                     SwingUtilities.invokeLater(() -> {
                         rebuild();
                         setBusy(false, "");
-                        JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Xtended", JOptionPane.ERROR_MESSAGE);
+                        JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Launcher", JOptionPane.ERROR_MESSAGE);
                     });
                 }
             }, "mods-install").start();

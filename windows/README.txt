@@ -1,4 +1,4 @@
-﻿Patchbay Xtended 1.0.0 (launcher 0.9.10) for Windows
+﻿Patchbay Launcher 0.9.3 for Windows
 ===================================
 
 Installs, updates and starts Patchbay (the mod loader for Bitwig Studio) and
@@ -9,9 +9,9 @@ Requirements
 - Bitwig Studio installed (the launcher runs on the Java that comes with it)
 
 First start
-1. Unpack the WHOLE ZIP file into an ordinary folder, e.g. C:\Patchbay Xtended.
+1. Unpack the WHOLE ZIP file into an ordinary folder, e.g. C:\Patchbay Launcher.
    Don't start the program from the ZIP preview.
-2. Double-click "Patchbay Xtended.exe".
+2. Double-click "Patchbay Launcher.exe".
 3. Windows may show "Windows protected your PC". The program isn't signed with
    a certificate. Click "More info", then "Run anyway". This is needed once.
 4. In the Patchbay section pick a version and click "Install".
@@ -27,7 +27,7 @@ Good to know
 - Mods and devices are code that runs inside Bitwig. Only add sources you trust.
 
 Support
-- Patchbay Xtended is an unofficial fork of Patchbay Launcher by Marius R,
-  separate from Patchbay. Please report problems at
-  https://github.com/asanielofficial/patchbay-launcher/issues
-  (or "Report a problem" in the app), not to Marius R or Patchbay's authors.
+- Patchbay Launcher is an unofficial project made and supported by Marius R,
+  separate from Patchbay. Please report problems with the launcher at
+  https://github.com/arius77R/patchbay-launcher/issues
+  (or "Report a problem" in the app), not to the authors of Patchbay.
