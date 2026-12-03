@@ -1,6 +1,6 @@
-Patchbay Launcher instaluje i uruchamia Patchbay (BML) oraz pobiera mody, urządzenia i motywy do Bitwig Studio, bez Terminala. Porządkuje listy kategoriami i ulubionymi, pozwala wyłączać i odinstalowywać, dodaje nowe Źródła i ostrzega przed modami usuniętymi albo wycofanymi przez autorów.
+Patchbay Xtended instaluje i uruchamia Patchbay (BML) oraz pobiera mody, urządzenia i motywy do Bitwig Studio, bez Terminala. Porządkuje listy kategoriami i ulubionymi, pozwala wyłączać i odinstalowywać, dodaje nowe Źródła i ostrzega przed modami usuniętymi albo wycofanymi przez autorów.
 
-To nieoficjalny projekt Mariusa R, niezwiązany z Bitwig GmbH ani z autorem Patchbay.
+To nieoficjalny fork programu Patchbay Launcher Mariusa R, niezwiązany z Bitwig GmbH ani z autorem Patchbay.
 
 ## Patchbay
 
@@ -103,7 +103,7 @@ GitHub pozwala na 60 zapytań na godzinę z jednego adresu. Gdy limit się skoń
 
 ## Launcher, zgłoszenia i okno
 
-- **Strona Launchera:** kliknij „Patchbay Launcher” w lewym górnym rogu. Zobaczysz swoją wersję, „Co nowego” i informacje o systemie. Gdy wyjdzie nowa wersja, jest tam przycisk „Aktualizuj”, a obok numeru wersji w górnym pasku napis „Nowa wersja”.
+- **Strona Launchera:** kliknij „Patchbay Xtended” w lewym górnym rogu. Zobaczysz swoją wersję, „Co nowego” i informacje o systemie. Gdy wyjdzie nowa wersja, jest tam przycisk „Aktualizuj”, a obok numeru wersji w górnym pasku napis „Nowa wersja”.
 - **Informacje o systemie:** wersje Launchera, systemu, Javy, Bitwiga, Patchbay i lista modów, bez ścieżek i danych osobistych. „Kopiuj” kopiuje je do schowka.
 - **Zgłoś problem** (dolny pasek): otwiera nowe zgłoszenie na GitHubie z już wpisanymi informacjami o systemie. Dopisz, co się stało i co miało się stać.
 - **Ostrzeżenie o Bitwigu:** przed „Uruchom Patchbay” Launcher sprawdza, czy Patchbay obsługuje Twój Bitwig. Jeśli nie, pokazuje obsługiwane wersje i pyta: Anuluj albo Uruchom mimo to.
@@ -118,11 +118,11 @@ GitHub pozwala na 60 zapytań na godzinę z jednego adresu. Gdy limit się skoń
 3. **Wyczyść pamięć GitHub** (Ustawienia). To ostateczność, gdy po „Odśwież” Launcher dalej pokazuje mod, urządzenie albo motyw, którego w repozytorium już nie ma, nie widzi nowej wersji, która jest już na GitHubie, albo pokazuje błędy przy pobieraniu list. Usuwa zapamiętane listy i pobiera wszystko od nowa. Zainstalowane mody, urządzenia, motywy i ustawienia zostają. Zużywa część limitu GitHuba (60 zapytań na godzinę), więc nie używaj jej często. Nie usuwa plików spoza źródeł, do tego służy „Odinstaluj”.
 4. **Zgłoś problem,** jeśli nic z tego nie pomogło.
 
-- **Zabezpieczenia Windows blokują Launcher albo Patchbay:** to fałszywy alarm (programy nie są podpisane). Zabezpieczenia Windows → Ochrona przed wirusami i zagrożeniami → Historia ochrony → Akcje → Przywróć. Żeby się nie powtarzało, dodaj wykluczenie dla folderu `Patchbay Launcher` i `%LOCALAPPDATA%\PatchbayLauncher`. Szczegóły w README na GitHubie.
+- **Zabezpieczenia Windows blokują Launcher albo Patchbay:** to fałszywy alarm (programy nie są podpisane). Zabezpieczenia Windows → Ochrona przed wirusami i zagrożeniami → Historia ochrony → Akcje → Przywróć. Żeby się nie powtarzało, dodaj wykluczenie dla folderu `Patchbay Xtended` i `%LOCALAPPDATA%\PatchbayLauncher`. Szczegóły w README na GitHubie.
 
 ## Dla autorów modów, urządzeń i motywów
 
-Pełne zasady są w [PUBLISHING](https://github.com/arius77R/patchbay-launcher/blob/main/docs/PUBLISHING.md). Najważniejsze:
+Pełne zasady są w [PUBLISHING](https://github.com/asanielofficial/patchbay-launcher/blob/main/docs/PUBLISHING.md). Najważniejsze:
 
 1. **Jeden ZIP na mod** dla wszystkich systemów: `<mod-id>-<wersja>.zip` w wydaniu, oraz `<mod-id>/mod.json` w repozytorium.
 2. **Nazwa moda zaczyna się od kategorii** ze stałej listy, np. „Arranger: Add Automation Points”.

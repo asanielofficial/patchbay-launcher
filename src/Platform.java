@@ -266,10 +266,10 @@ final class Platform {
                 if (!SystemTray.isSupported()) return;
                 java.net.URL url = Platform.class.getResource("/icon-128.png");
                 Image img = url != null ? Toolkit.getDefaultToolkit().getImage(url) : new java.awt.image.BufferedImage(16, 16, java.awt.image.BufferedImage.TYPE_INT_ARGB);
-                TrayIcon icon = new TrayIcon(img, "Patchbay Launcher");
+                TrayIcon icon = new TrayIcon(img, "Patchbay Xtended");
                 icon.setImageAutoSize(true);
                 SystemTray.getSystemTray().add(icon);
-                icon.displayMessage("Patchbay Launcher", text, TrayIcon.MessageType.INFO);
+                icon.displayMessage("Patchbay Xtended", text, TrayIcon.MessageType.INFO);
                 Thread t = new Thread(() -> {
                     try { Thread.sleep(12_000); } catch (InterruptedException ignored) { }
                     SystemTray.getSystemTray().remove(icon);
@@ -281,7 +281,7 @@ final class Platform {
         }
         if (LINUX) {
             try {
-                new ProcessBuilder("notify-send", "--app-name=Patchbay Launcher", "Patchbay Launcher", text)
+                new ProcessBuilder("notify-send", "--app-name=Patchbay Xtended", "Patchbay Xtended", text)
                     .redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start();
             } catch (IOException ignored) { } // no notification daemon tool installed
             return;
@@ -289,7 +289,7 @@ final class Platform {
         try {
             String safe = text.replace("\\", "").replace("\"", "'");
             new ProcessBuilder("/usr/bin/osascript", "-e",
-                "display notification \"" + safe + "\" with title \"Patchbay Launcher\"")
+                "display notification \"" + safe + "\" with title \"Patchbay Xtended\"")
                 .redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start();
         } catch (IOException ignored) { }
     }
@@ -314,7 +314,7 @@ final class Platform {
 
     // ---------- pinning: Dock on macOS, Start menu and desktop on Windows, applications menu on Linux ----------
 
-    /** The .app this jar runs from (…/Patchbay Launcher.app/Contents/Resources/launcher.jar), or null. */
+    /** The .app this jar runs from (…/Patchbay Xtended.app/Contents/Resources/launcher.jar), or null. */
     static Path appBundle() {
         try {
             Path jar = Path.of(Platform.class.getProtectionDomain().getCodeSource().getLocation().toURI());
@@ -325,7 +325,7 @@ final class Platform {
         }
     }
 
-    /** Windows: Patchbay Launcher.exe; Linux: the patchbay-launcher script. Each passes its own path when it starts the launcher. */
+    /** Windows: Patchbay Xtended.exe; Linux: the patchbay-xtended script. Each passes its own path when it starts the launcher. */
     static Path launcherExe() {
         String p = System.getProperty("launcher.exe");
         return p != null && Files.isRegularFile(Path.of(p)) ? Path.of(p) : null;
@@ -345,24 +345,24 @@ final class Platform {
     }
 
     static String pinQuestion() {
-        if (LINUX) return PatchbayLauncher.t("Dodać Patchbay Launcher do menu aplikacji?", "Add Patchbay Launcher to the applications menu?");
+        if (LINUX) return PatchbayLauncher.t("Dodać Patchbay Xtended do menu aplikacji?", "Add Patchbay Xtended to the applications menu?");
         return WINDOWS
-            ? PatchbayLauncher.t("Dodać skrót do Patchbay Launcher w menu Start i na pulpicie?", "Add Patchbay Launcher to the Start menu and the desktop?")
-            : PatchbayLauncher.t("Dodać Patchbay Launcher do Docka, żeby był pod jednym kliknięciem?", "Add Patchbay Launcher to the Dock, so it's one click away?");
+            ? PatchbayLauncher.t("Dodać skrót do Patchbay Xtended w menu Start i na pulpicie?", "Add Patchbay Xtended to the Start menu and the desktop?")
+            : PatchbayLauncher.t("Dodać Patchbay Xtended do Docka, żeby był pod jednym kliknięciem?", "Add Patchbay Xtended to the Dock, so it's one click away?");
     }
 
     static String pinnedMessage() {
-        if (LINUX) return PatchbayLauncher.t("Patchbay Launcher jest teraz w menu aplikacji.", "Patchbay Launcher is in the applications menu now.");
+        if (LINUX) return PatchbayLauncher.t("Patchbay Xtended jest teraz w menu aplikacji.", "Patchbay Xtended is in the applications menu now.");
         return WINDOWS ? PatchbayLauncher.t("Skrót jest w menu Start i na pulpicie.", "The shortcut is in the Start menu and on the desktop.")
-            : PatchbayLauncher.t("Patchbay Launcher jest teraz w Docku.", "Patchbay Launcher is in the Dock now.");
+            : PatchbayLauncher.t("Patchbay Xtended jest teraz w Docku.", "Patchbay Xtended is in the Dock now.");
     }
 
     static String pinFailedMessage() {
         if (LINUX) return PatchbayLauncher.t("Nie udało się dodać do menu aplikacji.", "Couldn't add it to the applications menu.");
-        return WINDOWS ? PatchbayLauncher.t("Nie udało się utworzyć skrótu. Kliknij Patchbay Launcher.exe prawym przyciskiem i wybierz „Przypnij do menu Start”.",
-                "Couldn't create the shortcut. Right-click Patchbay Launcher.exe and choose \"Pin to Start\".")
-            : PatchbayLauncher.t("Nie udało się dodać do Docka. Przeciągnij Patchbay Launcher z Aplikacji na Dock.",
-                "Couldn't add it to the Dock. Drag Patchbay Launcher from Applications onto the Dock instead.");
+        return WINDOWS ? PatchbayLauncher.t("Nie udało się utworzyć skrótu. Kliknij Patchbay Xtended.exe prawym przyciskiem i wybierz „Przypnij do menu Start”.",
+                "Couldn't create the shortcut. Right-click Patchbay Xtended.exe and choose \"Pin to Start\".")
+            : PatchbayLauncher.t("Nie udało się dodać do Docka. Przeciągnij Patchbay Xtended z Aplikacji na Dock.",
+                "Couldn't add it to the Dock. Drag Patchbay Xtended from Applications onto the Dock instead.");
     }
 
     /** null when pinning can go ahead, else why not (macOS: the app must be in Applications). */
@@ -370,25 +370,25 @@ final class Platform {
         if (!MAC) return launcherExe() == null ? "" : null;
         Path app = appBundle();
         if (app == null) return "";
-        return inApplications(app) ? null : PatchbayLauncher.t("Najpierw przenieś Patchbay Launcher do folderu Aplikacje, a potem dodaj go do Docka.",
-            "Move Patchbay Launcher to the Applications folder first, then add it to the Dock.");
+        return inApplications(app) ? null : PatchbayLauncher.t("Najpierw przenieś Patchbay Xtended do folderu Aplikacje, a potem dodaj go do Docka.",
+            "Move Patchbay Xtended to the Applications folder first, then add it to the Dock.");
     }
 
     static Path startMenuShortcut() {
         String appdata = System.getenv("APPDATA");
         Path base = appdata != null ? Path.of(appdata) : Path.of(System.getProperty("user.home"), "AppData", "Roaming");
-        return base.resolve("Microsoft").resolve("Windows").resolve("Start Menu").resolve("Programs").resolve("Patchbay Launcher.lnk");
+        return base.resolve("Microsoft").resolve("Windows").resolve("Start Menu").resolve("Programs").resolve("Patchbay Xtended.lnk");
     }
 
     /** Linux: the launcher's entry in the applications menu (XDG desktop entry) and its icon. */
-    static Path desktopFile() { return xdg("XDG_DATA_HOME", ".local/share").resolve("applications").resolve("patchbay-launcher.desktop"); }
-    static Path desktopIcon() { return xdg("XDG_DATA_HOME", ".local/share").resolve("icons/hicolor/256x256/apps/patchbay-launcher.png"); }
+    static Path desktopFile() { return xdg("XDG_DATA_HOME", ".local/share").resolve("applications").resolve("patchbay-xtended.desktop"); }
+    static Path desktopIcon() { return xdg("XDG_DATA_HOME", ".local/share").resolve("icons/hicolor/256x256/apps/patchbay-xtended.png"); }
 
     /** The desktop entry for the script at script; the path is quoted as the Desktop Entry spec asks. */
     static String desktopEntry(Path script, Path icon) {
         String quoted = "\"" + script.toAbsolutePath().normalize().toString().replace("%", "%%")
             .replace("\\", "\\\\").replace("\"", "\\\"").replace("`", "\\`").replace("$", "\\$") + "\"";
-        return "[Desktop Entry]\nType=Application\nName=Patchbay Launcher\n"
+        return "[Desktop Entry]\nType=Application\nName=Patchbay Xtended\n"
             + "Comment=Install, update and start Patchbay for Bitwig Studio\n"
             + "Exec=" + quoted.replace("\\", "\\\\") + "\nIcon=" + icon.toAbsolutePath() + "\nTerminal=false\n"
             + "Categories=AudioVideo;Audio;\nStartupWMClass=PatchbayLauncher\n";
@@ -418,9 +418,9 @@ final class Platform {
 
     /** The PowerShell that writes both shortcuts; the exe's path comes in PL_EXE, so no quoting is needed. */
     static final String SHORTCUT_SCRIPT = "$s = New-Object -ComObject WScript.Shell; "
-        + "foreach ($p in @($env:PL_START, (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Patchbay Launcher.lnk'))) { "
+        + "foreach ($p in @($env:PL_START, (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Patchbay Xtended.lnk'))) { "
         + "$l = $s.CreateShortcut($p); $l.TargetPath = $env:PL_EXE; $l.WorkingDirectory = (Split-Path -Parent $env:PL_EXE); "
-        + "$l.IconLocation = $env:PL_EXE + ',0'; $l.Description = 'Patchbay Launcher'; $l.Save() }";
+        + "$l.IconLocation = $env:PL_EXE + ',0'; $l.Description = 'Patchbay Xtended'; $l.Save() }";
 
     static void pin() throws IOException, InterruptedException {
         if (WINDOWS) {
@@ -437,7 +437,7 @@ final class Platform {
         }
         if (LINUX) {
             Path script = launcherExe();
-            if (script == null) throw new IOException("patchbay-launcher");
+            if (script == null) throw new IOException("patchbay-xtended");
             Files.createDirectories(desktopIcon().getParent());
             try (InputStream in = Platform.class.getResourceAsStream("/icon-256.png")) {
                 if (in != null) Files.copy(in, desktopIcon(), StandardCopyOption.REPLACE_EXISTING);

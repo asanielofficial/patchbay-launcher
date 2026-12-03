@@ -1,6 +1,6 @@
-Patchbay Launcher installiert und startet Patchbay (BML) und lädt Mods, Geräte und Themes für Bitwig Studio, ganz ohne Terminal. Er ordnet die Listen nach Kategorien und Favoriten, lässt dich Dinge ausschalten und deinstallieren, bringt neue Quellen und warnt vor Mods, die ihre Autoren entfernt oder zurückgezogen haben.
+Patchbay Xtended installiert und startet Patchbay (BML) und lädt Mods, Geräte und Themes für Bitwig Studio, ganz ohne Terminal. Er ordnet die Listen nach Kategorien und Favoriten, lässt dich Dinge ausschalten und deinstallieren, bringt neue Quellen und warnt vor Mods, die ihre Autoren entfernt oder zurückgezogen haben.
 
-Ein inoffizielles Projekt von Marius R, nicht verbunden mit Bitwig GmbH oder dem Autor von Patchbay.
+Ein inoffizieller Fork von Patchbay Launcher von Marius R, nicht verbunden mit Bitwig GmbH oder dem Autor von Patchbay.
 
 ## Patchbay
 
@@ -103,7 +103,7 @@ GitHub erlaubt 60 Anfragen pro Stunde von einer Adresse. Sind sie aufgebraucht, 
 
 ## Der Launcher, Meldungen und das Fenster
 
-- **Seite des Launchers:** Klicke oben links auf „Patchbay Launcher“. Du siehst deine Version, „Neu in“ und die Systeminformationen. Wenn eine neue Version da ist, gibt es dort „Aktualisieren“ und neben der Versionsnummer in der oberen Leiste „Neue Version“.
+- **Seite des Launchers:** Klicke oben links auf „Patchbay Xtended“. Du siehst deine Version, „Neu in“ und die Systeminformationen. Wenn eine neue Version da ist, gibt es dort „Aktualisieren“ und neben der Versionsnummer in der oberen Leiste „Neue Version“.
 - **Systeminformationen:** die Versionen von Launcher, System, Java, Bitwig, Patchbay und die Liste der Mods, ohne Pfade und persönliche Daten. „Kopieren“ legt sie in die Zwischenablage.
 - **Problem melden** (untere Leiste): öffnet eine neue Meldung auf GitHub mit bereits eingetragenen Systeminformationen. Ergänze, was passiert ist und was hätte passieren sollen.
 - **Bitwig-Warnung:** Vor „Patchbay starten“ prüft der Launcher, ob Patchbay dein Bitwig unterstützt. Wenn nicht, zeigt er die unterstützten Versionen und fragt: Abbrechen oder Trotzdem starten.
@@ -118,11 +118,11 @@ GitHub erlaubt 60 Anfragen pro Stunde von einer Adresse. Sind sie aufgebraucht, 
 3. **GitHub-Speicher leeren** (Einstellungen). Der letzte Ausweg, wenn der Launcher nach „Neu laden“ immer noch einen Mod, ein Gerät oder ein Theme zeigt, das es im Repository nicht mehr gibt, eine neue Version nicht sieht, die schon auf GitHub ist, oder Fehler beim Laden der Listen zeigt. Er löscht die gemerkten Listen und lädt alles neu. Installierte Mods, Geräte, Themes und Einstellungen bleiben. Das verbraucht einen Teil des GitHub-Limits (60 Anfragen pro Stunde), also nicht oft nutzen. Dateien, die nicht in Quellen sind, entfernt es nicht; dafür gibt es „Deinstallieren“.
 4. **Problem melden,** wenn nichts davon geholfen hat.
 
-- **Windows-Sicherheit blockiert den Launcher oder Patchbay:** ein Fehlalarm (beide sind nicht signiert). Windows-Sicherheit → Viren- & Bedrohungsschutz → Schutzverlauf → Aktionen → Wiederherstellen. Damit es nicht wieder passiert, füge eine Ausnahme für den Ordner `Patchbay Launcher` und `%LOCALAPPDATA%\PatchbayLauncher` hinzu. Details im README auf GitHub.
+- **Windows-Sicherheit blockiert den Launcher oder Patchbay:** ein Fehlalarm (beide sind nicht signiert). Windows-Sicherheit → Viren- & Bedrohungsschutz → Schutzverlauf → Aktionen → Wiederherstellen. Damit es nicht wieder passiert, füge eine Ausnahme für den Ordner `Patchbay Xtended` und `%LOCALAPPDATA%\PatchbayLauncher` hinzu. Details im README auf GitHub.
 
 ## Für Autoren von Mods, Geräten und Themes
 
-Die vollständigen Regeln stehen in [PUBLISHING](https://github.com/arius77R/patchbay-launcher/blob/main/docs/PUBLISHING.md). Das Wichtigste:
+Die vollständigen Regeln stehen in [PUBLISHING](https://github.com/asanielofficial/patchbay-launcher/blob/main/docs/PUBLISHING.md). Das Wichtigste:
 
 1. **Ein ZIP pro Mod** für alle Systeme: `<mod-id>-<version>.zip` in einem Release und `<mod-id>/mod.json` im Repository.
 2. **Der Name des Mods beginnt mit einer Kategorie** aus der festen Liste, z. B. „Arranger: Add Automation Points“.

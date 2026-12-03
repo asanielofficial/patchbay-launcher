@@ -42,7 +42,7 @@ final class I18n {
         p.setProperty("language", CODES.contains(code) ? code : AUTO);
         Files.createDirectories(settingsFile().getParent());
         try (OutputStream out = Files.newOutputStream(settingsFile())) {
-            p.store(out, "Patchbay Launcher");
+            p.store(out, "Patchbay Xtended");
         }
         lang = null;
     }
@@ -65,7 +65,7 @@ final class I18n {
         try {
             Files.createDirectories(settingsFile().getParent());
             try (OutputStream out = Files.newOutputStream(settingsFile())) {
-                p.store(out, "Patchbay Launcher");
+                p.store(out, "Patchbay Xtended");
             }
         } catch (IOException ignored) { }
     }
@@ -127,16 +127,16 @@ final class I18n {
         add("Starting Patchbay…", "Patchbay wird gestartet…", "Lancement de Patchbay…");
         add("System language", "Systemsprache", "Langue du système");
         add("Add to Dock", "Zum Dock hinzufügen", "Ajouter au Dock");
-        add("Add Patchbay Launcher to the Dock, so it's one click away?",
-            "Patchbay Launcher zum Dock hinzufügen, damit er mit einem Klick erreichbar ist?",
-            "Ajouter Patchbay Launcher au Dock pour l'ouvrir en un clic ?");
-        add("Patchbay Launcher is in the Dock now.", "Patchbay Launcher ist jetzt im Dock.", "Patchbay Launcher est maintenant dans le Dock.");
-        add("Couldn't add it to the Dock. Drag Patchbay Launcher from Applications onto the Dock instead.",
-            "Das Hinzufügen zum Dock hat nicht geklappt. Ziehe Patchbay Launcher stattdessen aus Programme ins Dock.",
-            "Impossible de l'ajouter au Dock. Faites plutôt glisser Patchbay Launcher depuis Applications vers le Dock.");
-        add("Move Patchbay Launcher to the Applications folder first, then add it to the Dock.",
-            "Verschiebe Patchbay Launcher zuerst in den Ordner Programme und füge ihn dann zum Dock hinzu.",
-            "Déplacez d'abord Patchbay Launcher dans le dossier Applications, puis ajoutez-le au Dock.");
+        add("Add Patchbay Xtended to the Dock, so it's one click away?",
+            "Patchbay Xtended zum Dock hinzufügen, damit er mit einem Klick erreichbar ist?",
+            "Ajouter Patchbay Xtended au Dock pour l'ouvrir en un clic ?");
+        add("Patchbay Xtended is in the Dock now.", "Patchbay Xtended ist jetzt im Dock.", "Patchbay Xtended est maintenant dans le Dock.");
+        add("Couldn't add it to the Dock. Drag Patchbay Xtended from Applications onto the Dock instead.",
+            "Das Hinzufügen zum Dock hat nicht geklappt. Ziehe Patchbay Xtended stattdessen aus Programme ins Dock.",
+            "Impossible de l'ajouter au Dock. Faites plutôt glisser Patchbay Xtended depuis Applications vers le Dock.");
+        add("Move Patchbay Xtended to the Applications folder first, then add it to the Dock.",
+            "Verschiebe Patchbay Xtended zuerst in den Ordner Programme und füge ihn dann zum Dock hinzu.",
+            "Déplacez d'abord Patchbay Xtended dans le dossier Applications, puis ajoutez-le au Dock.");
         // errors
         add("No macOS download in the release list.", "In der Release-Liste gibt es keinen Download für macOS.", "Aucun téléchargement pour macOS dans la liste des versions.");
         add("GitHub is rate-limiting this address. Try again in an hour.",
@@ -171,7 +171,7 @@ final class I18n {
         add("Language", "Sprache", "Langue");
         add("Show the data folder", "Datenordner zeigen", "Afficher le dossier des données");
         add("New version ", "Neue Version ", "Nouvelle version ");
-        add("New Patchbay Launcher version: ", "Neue Patchbay-Launcher-Version: ", "Nouvelle version de Patchbay Launcher : ");
+        add("New Patchbay Xtended version: ", "Neue Patchbay-Xtended-Version: ", "Nouvelle version de Patchbay Xtended : ");
         add("What's new, and updating the launcher", "Neuerungen und Aktualisierung des Launchers", "Nouveautés et mise à jour du lanceur");
         add("What's new in ", "Neu in ", "Nouveautés de la version ");
         add("Version, what's new and system information", "Version, Neuerungen und Systeminformationen", "Version, nouveautés et informations système");
@@ -326,12 +326,12 @@ final class I18n {
         add("Built for Bitwig {built}. Patchbay translates it to your Bitwig {mine}.", "Gebaut für Bitwig {built}. Patchbay übersetzt ihn für dein Bitwig {mine}.", "Compilé pour Bitwig {built}. Patchbay le traduit pour votre Bitwig {mine}.");
         add("The mod is built for Bitwig {built}, and Patchbay's map for your Bitwig ({mine}) has no translation from that build.", "Der Mod ist für Bitwig {built} gebaut, und die Patchbay-Map für dein Bitwig ({mine}) hat keine Übersetzung von diesem Build.", "Le mod est compilé pour Bitwig {built}, et la carte Patchbay de votre Bitwig ({mine}) n'a pas de traduction depuis cette version.");
         add("Add to the applications menu", "Zum Anwendungsmenü hinzufügen", "Ajouter au menu des applications");
-        add("Add Patchbay Launcher to the applications menu?", "Patchbay Launcher zum Anwendungsmenü hinzufügen?", "Ajouter Patchbay Launcher au menu des applications ?");
-        add("Patchbay Launcher is in the applications menu now.", "Patchbay Launcher ist jetzt im Anwendungsmenü.", "Patchbay Launcher est maintenant dans le menu des applications.");
+        add("Add Patchbay Xtended to the applications menu?", "Patchbay Xtended zum Anwendungsmenü hinzufügen?", "Ajouter Patchbay Xtended au menu des applications ?");
+        add("Patchbay Xtended is in the applications menu now.", "Patchbay Xtended ist jetzt im Anwendungsmenü.", "Patchbay Xtended est maintenant dans le menu des applications.");
         add("Couldn't add it to the applications menu.", "Konnte nicht zum Anwendungsmenü hinzugefügt werden.", "Impossible de l'ajouter au menu des applications.");
-        add("Patchbay Launcher is an unofficial project made and supported by Marius R. It is not part of Patchbay: please report problems with the launcher on its GitHub page, not to the authors of Patchbay.",
-            "Patchbay Launcher ist ein inoffizielles Projekt, das Marius R entwickelt und betreut. Es ist kein Teil von Patchbay: Probleme mit dem Launcher bitte auf seiner GitHub-Seite melden, nicht bei den Autoren von Patchbay.",
-            "Patchbay Launcher est un projet non officiel créé et maintenu par Marius R. Il ne fait pas partie de Patchbay : signalez les problèmes du lanceur sur sa page GitHub, pas aux auteurs de Patchbay.");
+        add("Patchbay Xtended is an unofficial fork of Patchbay Launcher by Marius R. It is not part of Patchbay: please report problems on the Patchbay Xtended GitHub page, not to Marius R or the authors of Patchbay.",
+            "Patchbay Xtended ist ein inoffizieller Fork von Patchbay Launcher von Marius R. Er ist kein Teil von Patchbay: Probleme bitte auf der GitHub-Seite von Patchbay Xtended melden, nicht bei Marius R oder den Autoren von Patchbay.",
+            "Patchbay Xtended est un fork non officiel de Patchbay Xtended de Marius R. Il ne fait pas partie de Patchbay : signalez les problèmes sur la page GitHub de Patchbay Xtended, pas à Marius R ni aux auteurs de Patchbay.");
         add("Click a mod in the list to see what it does and needs.", "Klicke auf einen Mod in der Liste, um zu sehen, was er macht und braucht.", "Cliquez sur un mod de la liste pour voir ce qu'il fait et ce qu'il nécessite.");
         add("All authors", "Alle Autoren", "Tous les auteurs");
         add("GitHub limit", "GitHub-Limit", "Limite GitHub");
@@ -420,9 +420,9 @@ final class I18n {
         add(" missing).", " fehlt).", " manquant).");
         add("Bitwig Studio's Java wasn't found.", "Die Java von Bitwig Studio wurde nicht gefunden.", "Le Java de Bitwig Studio est introuvable.");
         add("Add to the Start menu", "Zum Startmenü hinzufügen", "Ajouter au menu Démarrer");
-        add("Add Patchbay Launcher to the Start menu and the desktop?", "Patchbay Launcher zum Startmenü und zum Desktop hinzufügen?", "Ajouter Patchbay Launcher au menu Démarrer et au bureau ?");
+        add("Add Patchbay Xtended to the Start menu and the desktop?", "Patchbay Xtended zum Startmenü und zum Desktop hinzufügen?", "Ajouter Patchbay Xtended au menu Démarrer et au bureau ?");
         add("The shortcut is in the Start menu and on the desktop.", "Die Verknüpfung ist im Startmenü und auf dem Desktop.", "Le raccourci est dans le menu Démarrer et sur le bureau.");
-        add("Couldn't create the shortcut. Right-click Patchbay Launcher.exe and choose \"Pin to Start\".", "Die Verknüpfung konnte nicht erstellt werden. Klicke mit der rechten Maustaste auf Patchbay Launcher.exe und wähle „An Start anheften“.", "Impossible de créer le raccourci. Faites un clic droit sur Patchbay Launcher.exe et choisissez « Épingler à l'écran de démarrage ».");
+        add("Couldn't create the shortcut. Right-click Patchbay Xtended.exe and choose \"Pin to Start\".", "Die Verknüpfung konnte nicht erstellt werden. Klicke mit der rechten Maustaste auf Patchbay Xtended.exe und wähle „An Start anheften“.", "Impossible de créer le raccourci. Faites un clic droit sur Patchbay Xtended.exe et choisissez « Épingler à l'écran de démarrage ».");
         // mods tab
         add("Available", "Verfügbar", "Disponible");
         add("Source", "Quelle", "Source");
@@ -510,7 +510,7 @@ final class I18n {
         add("Settings", "Einstellungen", "Réglages");
         add("The launcher's data folder: the installed Patchbay versions, settings and logs.", "Der Datenordner des Launchers: die installierten Patchbay-Versionen, Einstellungen und Protokolle.", "Le dossier de données du launcher : les versions de Patchbay installées, les réglages et les journaux.");
         add("Close", "Schließen", "Fermer");
-        add("Patchbay Launcher couldn't start.", "Patchbay Launcher konnte nicht gestartet werden.", "Patchbay Launcher n'a pas pu démarrer.");
+        add("Patchbay Xtended couldn't start.", "Patchbay Xtended konnte nicht gestartet werden.", "Patchbay Xtended n'a pas pu démarrer.");
         add("Copy the details", "Details kopieren", "Copier les détails");
         add("Show the log folder", "Log-Ordner anzeigen", "Afficher le dossier des journaux");
         add("The details are in the file: ", "Die Details stehen in der Datei: ", "Les détails sont dans le fichier : ");
@@ -525,14 +525,14 @@ final class I18n {
         add("Choose a settings backup", "Einstellungs-Sicherung wählen", "Choisir une sauvegarde des réglages");
         add("Restoring replaces the current list of mods switched on, the chosen theme and the sources. Continue?", "Die Wiederherstellung ersetzt die aktuelle Liste der eingeschalteten Mods, das gewählte Theme und die Quellen. Fortfahren?", "La restauration remplace la liste actuelle des mods activés, le thème choisi et les sources. Continuer ?");
         add("Couldn't restore the backup: ", "Sicherung konnte nicht wiederhergestellt werden: ", "Impossible de restaurer la sauvegarde : ");
-        add("This isn't a Patchbay Launcher settings backup.", "Das ist keine Einstellungs-Sicherung von Patchbay Launcher.", "Ce n'est pas une sauvegarde des réglages de Patchbay Launcher.");
+        add("This isn't a Patchbay Xtended settings backup.", "Das ist keine Einstellungs-Sicherung von Patchbay Xtended.", "Ce n'est pas une sauvegarde des réglages de Patchbay Xtended.");
         add("Cut", "Ausschneiden", "Couper");
         add("Copy", "Kopieren", "Copier");
         add("Paste", "Einfügen", "Coller");
         add("Select all", "Alles auswählen", "Tout sélectionner");
         add("Wait until the launcher finishes what it is doing.", "Warte, bis der Launcher fertig ist.", "Attendez que le lanceur ait terminé.");
         add("What's new", "Was ist neu", "Nouveautés");
-        add("A new Patchbay Launcher version is available: ", "Eine neue Version von Patchbay Launcher ist verfügbar: ", "Une nouvelle version de Patchbay Launcher est disponible : ");
+        add("A new Patchbay Xtended version is available: ", "Eine neue Version von Patchbay Xtended ist verfügbar: ", "Une nouvelle version de Patchbay Xtended est disponible : ");
         add("Starting the new version…", "Neue Version wird gestartet…", "Démarrage de la nouvelle version…");
         add("No permission to write in the folder ", "Keine Schreibrechte im Ordner ", "Pas le droit d'écrire dans le dossier ");
         add(". Download the new version from the project page.", ". Lade die neue Version von der Projektseite.", ". Téléchargez la nouvelle version depuis la page du projet.");

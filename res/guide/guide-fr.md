@@ -1,6 +1,6 @@
-Patchbay Launcher installe et démarre Patchbay (BML) et récupère des mods, des appareils et des thèmes pour Bitwig Studio, sans Terminal. Il range les listes par catégories et favoris, permet de désactiver et de désinstaller, ajoute de nouvelles Sources et prévient quand des mods ont été supprimés ou retirés par leurs auteurs.
+Patchbay Xtended installe et démarre Patchbay (BML) et récupère des mods, des appareils et des thèmes pour Bitwig Studio, sans Terminal. Il range les listes par catégories et favoris, permet de désactiver et de désinstaller, ajoute de nouvelles Sources et prévient quand des mods ont été supprimés ou retirés par leurs auteurs.
 
-Un projet non officiel de Marius R, sans lien avec Bitwig GmbH ni avec l'auteur de Patchbay.
+Un fork non officiel de Patchbay Launcher de Marius R, sans lien avec Bitwig GmbH ni avec l'auteur de Patchbay.
 
 ## Patchbay
 
@@ -103,7 +103,7 @@ GitHub autorise 60 requêtes par heure depuis une même adresse. Quand elles son
 
 ## Le lanceur, les signalements et la fenêtre
 
-- **La page du lanceur :** cliquez sur « Patchbay Launcher » en haut à gauche. Vous voyez votre version, « Nouveautés » et les informations système. Quand une nouvelle version est sortie, « Mettre à jour » s'y trouve, et « Nouvelle version » à côté du numéro de version dans la barre du haut.
+- **La page du lanceur :** cliquez sur « Patchbay Xtended » en haut à gauche. Vous voyez votre version, « Nouveautés » et les informations système. Quand une nouvelle version est sortie, « Mettre à jour » s'y trouve, et « Nouvelle version » à côté du numéro de version dans la barre du haut.
 - **Informations système :** les versions du lanceur, du système, de Java, de Bitwig, de Patchbay et la liste des mods, sans chemins ni données personnelles. « Copier » les met dans le presse-papiers.
 - **Signaler un problème** (barre du bas) : ouvre un nouveau signalement sur GitHub avec les informations système déjà remplies. Ajoutez ce qui s'est passé et ce qui aurait dû se passer.
 - **Avertissement Bitwig :** avant « Lancer Patchbay », le lanceur vérifie que Patchbay prend en charge votre Bitwig. Sinon, il montre les versions prises en charge et demande : Annuler ou Démarrer quand même.
@@ -118,11 +118,11 @@ GitHub autorise 60 requêtes par heure depuis une même adresse. Quand elles son
 3. **Vider la mémoire GitHub** (Réglages). En dernier recours, quand après « Actualiser » le lanceur continue à afficher un mod, un appareil ou un thème que le dépôt n'a plus, ne voit pas une nouvelle version déjà sur GitHub, ou affiche des erreurs en chargeant les listes. Il efface les listes gardées et télécharge tout à nouveau. Les mods, appareils, thèmes et réglages installés restent. Il consomme une partie de la limite de GitHub (60 requêtes par heure), donc ne l'utilisez pas souvent. Il ne supprime pas les fichiers hors sources ; c'est le rôle de « Désinstaller ».
 4. **Signaler un problème,** si rien de tout cela n'a aidé.
 
-- **La Sécurité Windows bloque le lanceur ou Patchbay :** c'est une fausse alerte (aucun des deux n'est signé). Sécurité Windows → Protection contre les virus et menaces → Historique de protection → Actions → Restaurer. Pour que cela ne se reproduise pas, ajoutez une exclusion pour le dossier `Patchbay Launcher` et `%LOCALAPPDATA%\PatchbayLauncher`. Détails dans le README sur GitHub.
+- **La Sécurité Windows bloque le lanceur ou Patchbay :** c'est une fausse alerte (aucun des deux n'est signé). Sécurité Windows → Protection contre les virus et menaces → Historique de protection → Actions → Restaurer. Pour que cela ne se reproduise pas, ajoutez une exclusion pour le dossier `Patchbay Xtended` et `%LOCALAPPDATA%\PatchbayLauncher`. Détails dans le README sur GitHub.
 
 ## Pour les auteurs de mods, d'appareils et de thèmes
 
-Les règles complètes sont dans [PUBLISHING](https://github.com/arius77R/patchbay-launcher/blob/main/docs/PUBLISHING.md). L'essentiel :
+Les règles complètes sont dans [PUBLISHING](https://github.com/asanielofficial/patchbay-launcher/blob/main/docs/PUBLISHING.md). L'essentiel :
 
 1. **Un ZIP par mod** pour tous les systèmes : `<mod-id>-<version>.zip` dans une release, et `<mod-id>/mod.json` dans le dépôt.
 2. **Le nom du mod commence par une catégorie** de la liste fixe, par ex. « Arranger: Add Automation Points ».

@@ -831,7 +831,7 @@ final class Themes {
             if (!Platform.patchbayRunning()) return true;
             JOptionPane.showMessageDialog(this, PatchbayLauncher.t(
                     "Zamknij okno Patchbay, a potem spróbuj ponownie.", "Close the Patchbay window, then try again."),
-                "Patchbay Launcher", JOptionPane.WARNING_MESSAGE);
+                "Patchbay Xtended", JOptionPane.WARNING_MESSAGE);
             return false;
         }
 
@@ -842,7 +842,7 @@ final class Themes {
                 status.setText(PatchbayLauncher.t("Ustawiono motyw „", "Theme set: \"") + item.name()
                     + PatchbayLauncher.t("”. Uruchom Patchbay i kliknij Load.", "\". Start Patchbay and click Load."));
             } catch (IOException ex) {
-                JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Launcher", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Xtended", JOptionPane.ERROR_MESSAGE);
             }
             rebuild();
         }
@@ -854,7 +854,7 @@ final class Themes {
                 status.setText(PatchbayLauncher.t("Motywy wyłączone. Bitwig wróci do swoich kolorów po ponownym starcie.",
                     "Themes are off. Bitwig gets its own colours back at the next start."));
             } catch (IOException ex) {
-                JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Launcher", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Xtended", JOptionPane.ERROR_MESSAGE);
             }
             rebuild();
         }
@@ -871,7 +871,7 @@ final class Themes {
                 + PatchbayLauncher.t("Pliki zostaną usunięte z Patchbay. Żeby przywrócić motyw, trzeba go zainstalować ponownie.",
                     "The files are deleted from Patchbay. To bring a theme back, install it again.");
             String remove = PatchbayLauncher.t("Odinstaluj", "Uninstall"), cancel = PatchbayLauncher.t("Anuluj", "Cancel");
-            if (JOptionPane.showOptionDialog(this, Theme.message(question), "Patchbay Launcher", JOptionPane.DEFAULT_OPTION, JOptionPane.WARNING_MESSAGE,
+            if (JOptionPane.showOptionDialog(this, Theme.message(question), "Patchbay Xtended", JOptionPane.DEFAULT_OPTION, JOptionPane.WARNING_MESSAGE,
                     null, new String[] { remove, cancel }, cancel) != 0) return;
             boolean active = mine.stream().anyMatch(Row::active);
             if (active && !patchbayClosed()) return;
@@ -881,7 +881,7 @@ final class Themes {
                 if (active) Themes.choose(null);
                 status.setText(PatchbayLauncher.t("Odinstalowano: ", "Uninstalled: ") + named);
             } catch (IOException ex) {
-                JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Launcher", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Xtended", JOptionPane.ERROR_MESSAGE);
             }
             rebuild();
         }
@@ -904,14 +904,14 @@ final class Themes {
                 if (Files.exists(target)) {
                     int answer = JOptionPane.showConfirmDialog(this,
                         PatchbayLauncher.t("Motyw o tej nazwie już jest w Patchbay. Zastąpić go?", "A theme with this name is already in Patchbay. Replace it?"),
-                        "Patchbay Launcher", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+                        "Patchbay Xtended", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
                     if (answer != JOptionPane.OK_OPTION) return;
                 }
                 Themes.addFile(components, file);
                 status.setText(PatchbayLauncher.t("Dodano. Kliknij „Ustaw jako motyw”, żeby go włączyć.", "Added. Click \"Use this theme\" to turn it on."));
                 selectNext = stem(file.getFileName().toString());
             } catch (IOException | RuntimeException ex) {
-                JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Launcher", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Xtended", JOptionPane.WARNING_MESSAGE);
             }
             rebuild();
         }
@@ -942,7 +942,7 @@ final class Themes {
                     SwingUtilities.invokeLater(() -> {
                         setBusy(false, "");
                         rebuild();
-                        JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Launcher", JOptionPane.ERROR_MESSAGE);
+                        JOptionPane.showMessageDialog(this, String.valueOf(ex.getMessage()), "Patchbay Xtended", JOptionPane.ERROR_MESSAGE);
                     });
                 }
             }, "themes-install").start();

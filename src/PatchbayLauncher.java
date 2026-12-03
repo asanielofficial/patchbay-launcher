@@ -16,13 +16,17 @@ import java.util.stream.Stream;
 import java.util.zip.ZipEntry;
 
 /**
- * Patchbay Launcher: installs, updates and starts Patchbay Mod Loader (BML) on macOS without a
+ * Patchbay Xtended: installs, updates and starts Patchbay Mod Loader (BML) on macOS without a
  * Terminal window. Everything it manages lives in ~/Library/Application Support/PatchbayLauncher.
  * Runs on the Java inside Bitwig Studio.app (java.base + java.desktop only).
  * Not affiliated with Patchbay's author or with Bitwig GmbH.
  */
 public final class PatchbayLauncher {
+    /** The version of Patchbay Xtended this is built on. */
     static final String VERSION = "0.9.10";
+    /** Patchbay Xtended's own version: the one releases are tagged with and updates compare. */
+    static final String XTENDED = "1.0.0";
+    static final String VERSIONS = "Xtended " + XTENDED + " · Launcher " + VERSION;
     /** The release list of the Patchbay source in use (the built-in one unless the user picked another). */
     static String api() { return "https://api.github.com/repos/" + Sources.patchbay().repo() + "/releases?per_page=100"; }
     static String t(String pl, String en) { return I18n.t(pl, en); }
@@ -231,7 +235,7 @@ public final class PatchbayLauncher {
         c.setInstanceFollowRedirects(true);
         c.setConnectTimeout(20_000);
         c.setReadTimeout(60_000);
-        c.setRequestProperty("User-Agent", "PatchbayLauncher/" + VERSION);
+        c.setRequestProperty("User-Agent", "PatchbayXtended/" + XTENDED + " (launcher " + VERSION + ")");
         return c;
     }
 
@@ -369,7 +373,7 @@ public final class PatchbayLauncher {
 
     // ---------- window ----------
 
-    private final JFrame frame = new JFrame("Patchbay Launcher");
+    private final JFrame frame = new JFrame("Patchbay Xtended");
     private final JLabel installedLabel = Theme.label(" ", Theme.text(14f), Theme.MUTED);
     private final JLabel latestLabel = Theme.label(" ", Theme.bold(16f), Theme.TEXT);
     private final JLabel activeLabel = Theme.label(" ", Theme.mono(12f), Theme.MUTED);
@@ -536,7 +540,7 @@ public final class PatchbayLauncher {
         Image sharp = new java.awt.image.BaseMultiResolutionImage(scaled(raw, size), scaled(raw, size * 2));
         JLabel l = new JLabel(new ImageIcon(sharp));
         l.setPreferredSize(new Dimension(size, size));
-        l.getAccessibleContext().setAccessibleName("Patchbay Launcher");
+        l.getAccessibleContext().setAccessibleName("Patchbay Xtended");
         return l;
     }
 
@@ -546,8 +550,8 @@ public final class PatchbayLauncher {
         bar.setBackground(Theme.TITLE);
         bar.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Theme.HAIR), new EmptyBorder(11, 18, 11, 18)));
 
-        JLabel name = Theme.label("Patchbay Launcher", Theme.bold(14f), Theme.TEXT);
-        JLabel version = Theme.label(VERSION, Theme.mono(11f), Theme.MUTED);
+        JLabel name = Theme.label("Patchbay Xtended", Theme.bold(14f), Theme.TEXT);
+        JLabel version = Theme.label(VERSIONS, Theme.mono(11f), Theme.MUTED);
         JPanel brand = new JPanel(new GridBagLayout());
         brand.setOpaque(false);
         GridBagConstraints g = new GridBagConstraints();
@@ -700,7 +704,7 @@ public final class PatchbayLauncher {
     private void applyLook(String theme, boolean dark, String colour) {
         if (busy) {
             JOptionPane.showMessageDialog(frame, t("Poczekaj, aż Launcher skończy bieżące zadanie.", "Wait until the launcher finishes what it is doing."),
-                "Patchbay Launcher", JOptionPane.INFORMATION_MESSAGE);
+                "Patchbay Xtended", JOptionPane.INFORMATION_MESSAGE);
             return;
         }
         Theme.choose(theme, dark, colour);
@@ -995,14 +999,14 @@ public final class PatchbayLauncher {
                 "There is nothing to save yet: Patchbay hasn't been started and there are no sources of your own.")
                 : t("Kopia zapisana: ", "Backup saved: ") + name);
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(frame, t("Nie udało się zapisać kopii: ", "Couldn't save the backup: ") + ex.getMessage(), "Patchbay Launcher", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(frame, t("Nie udało się zapisać kopii: ", "Couldn't save the backup: ") + ex.getMessage(), "Patchbay Xtended", JOptionPane.WARNING_MESSAGE);
         }
     }
 
     private void restoreBackup() {
         if (bitwigRunning() || patchbayRunning()) {
             JOptionPane.showMessageDialog(frame, t("Zamknij Patchbay i Bitwiga, a potem przywróć kopię.", "Close Patchbay and Bitwig, then restore the backup."),
-                "Patchbay Launcher", JOptionPane.INFORMATION_MESSAGE);
+                "Patchbay Xtended", JOptionPane.INFORMATION_MESSAGE);
             return;
         }
         FileDialog pick = new FileDialog(frame, t("Wybierz kopię ustawień", "Choose a settings backup"), FileDialog.LOAD);
@@ -1013,13 +1017,13 @@ public final class PatchbayLauncher {
         int answer = JOptionPane.showConfirmDialog(frame,
             t("Przywrócenie zastąpi obecną listę włączonych modów, wybrany motyw i źródła. Kontynuować?",
                 "Restoring replaces the current list of mods switched on, the chosen theme and the sources. Continue?"),
-            "Patchbay Launcher", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+            "Patchbay Xtended", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
         if (answer != JOptionPane.OK_OPTION) return;
         try {
             Backup.restore(Path.of(pick.getDirectory(), pick.getFile()), Devices.patchbaySettings(), Themes.components(), Sources.file());
             rebuild(); // the lists and sources are read again
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(frame, t("Nie udało się przywrócić kopii: ", "Couldn't restore the backup: ") + ex.getMessage(), "Patchbay Launcher", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(frame, t("Nie udało się przywrócić kopii: ", "Couldn't restore the backup: ") + ex.getMessage(), "Patchbay Xtended", JOptionPane.WARNING_MESSAGE);
         }
     }
 
@@ -1168,7 +1172,7 @@ public final class PatchbayLauncher {
         scroll.getViewport().setOpaque(false);
         scroll.setOpaque(false);
         scroll.getVerticalScrollBar().setUnitIncrement(16);
-        return Theme.page(t("Ustawienia", "Settings"), Theme.label("Patchbay Launcher " + VERSION, Theme.mono(12f), Theme.MUTED), null, scroll, null, null);
+        return Theme.page(t("Ustawienia", "Settings"), Theme.label("Patchbay Xtended · " + VERSIONS, Theme.mono(12f), Theme.MUTED), null, scroll, null, null);
     }
 
     /** Deletes what the launcher kept from GitHub (lists, ETags, mod details) and fetches everything again. */
@@ -1177,23 +1181,23 @@ public final class PatchbayLauncher {
             Path cache = data().resolve("cache");
             if (Files.exists(cache)) deleteTree(cache);
         } catch (IOException ex) {
-            JOptionPane.showMessageDialog(frame, String.valueOf(ex.getMessage()), "Patchbay Launcher", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(frame, String.valueOf(ex.getMessage()), "Patchbay Xtended", JOptionPane.ERROR_MESSAGE);
             return;
         }
         sourcesPanel.refreshOnline(); // reads the sources again, then Patchbay, Mods, Devices and Themes
         button.setText(t("Wyczyszczono", "Cleared"));
     }
 
-    /** The launcher's own GitHub page, where its problems are reported (not Patchbay's). */
-    static final String PROJECT = "https://github.com/arius77R/patchbay-launcher";
     /** The launcher's channel on the Bitwig Discord server. */
     static final String DISCORD = "https://discord.com/channels/121395249003233280/1571878415781466153";
+    /** The launcher's own GitHub page, where its problems are reported (not Patchbay's). */
+    static final String PROJECT = "https://github.com/asanielofficial/patchbay-launcher";
 
     /** Who makes the launcher and where to report problems with it, so they don't go to Patchbay's authors. */
     /** Who makes the launcher and where to report its problems: shown on hovering the two buttons in the bottom bar. */
     static String aboutText() {
-        return t("Patchbay Launcher to nieoficjalny projekt, który tworzy i wspiera Marius R. Nie jest częścią Patchbay: problemy z Launcherem zgłaszaj na jego stronie na GitHubie, a nie autorom Patchbay.",
-            "Patchbay Launcher is an unofficial project made and supported by Marius R. It is not part of Patchbay: please report problems with the launcher on its GitHub page, not to the authors of Patchbay.");
+        return t("Patchbay Xtended to nieoficjalny fork programu Patchbay Launcher, którego autorem jest Marius R. Nie jest częścią Patchbay: problemy zgłaszaj na stronie Patchbay Xtended na GitHubie, a nie Mariusowi R ani autorom Patchbay.",
+            "Patchbay Xtended is an unofficial fork of Patchbay Launcher by Marius R. It is not part of Patchbay: please report problems on the Patchbay Xtended GitHub page, not to Marius R or the authors of Patchbay.");
     }
 
     /** "Report a problem" and "Project page", small, for the bottom bar; hovering either explains whose project this is. */
@@ -1235,7 +1239,7 @@ public final class PatchbayLauncher {
         dockButton.addActionListener(e -> addToDockClicked());
         dockButton.setVisible(false);
         new Thread(() -> {
-            Platform.refreshIcon(VERSION);
+            Platform.refreshIcon(XTENDED);
             boolean offer = (Platform.pinBlocked() == null || (Platform.MAC && Platform.appBundle() != null)) && !Platform.pinned();
             SwingUtilities.invokeLater(() -> dockButton.setVisible(offer));
         }, "dock-check").start();
@@ -1299,7 +1303,7 @@ public final class PatchbayLauncher {
         String blocked = Platform.pinBlocked();
         if (blocked != null) {
             if (!blocked.isEmpty())
-                JOptionPane.showMessageDialog(frame, blocked, "Patchbay Launcher", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(frame, blocked, "Patchbay Xtended", JOptionPane.INFORMATION_MESSAGE);
             return;
         }
         try {
@@ -1307,7 +1311,7 @@ public final class PatchbayLauncher {
             dockButton.setVisible(false);
             statusLabel.setText(Platform.pinnedMessage());
         } catch (IOException | InterruptedException ex) {
-            JOptionPane.showMessageDialog(frame, Platform.pinFailedMessage(), "Patchbay Launcher", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(frame, Platform.pinFailedMessage(), "Patchbay Xtended", JOptionPane.WARNING_MESSAGE);
         }
     }
 
@@ -1316,7 +1320,7 @@ public final class PatchbayLauncher {
         if (Platform.pinBlocked() != null || "true".equals(I18n.setting("dockAsked")) || Platform.pinned()) return;
         I18n.remember("dockAsked", "true");
         int answer = JOptionPane.showConfirmDialog(frame, Platform.pinQuestion(),
-            "Patchbay Launcher", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+            "Patchbay Xtended", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
         if (answer == JOptionPane.YES_OPTION) addToDockClicked();
     }
 
@@ -1328,7 +1332,7 @@ public final class PatchbayLauncher {
         try {
             I18n.choose(code);
         } catch (IOException ex) {
-            JOptionPane.showMessageDialog(frame, String.valueOf(ex.getMessage()), "Patchbay Launcher", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(frame, String.valueOf(ex.getMessage()), "Patchbay Xtended", JOptionPane.ERROR_MESSAGE);
             return;
         }
         rebuild();
@@ -1406,14 +1410,14 @@ public final class PatchbayLauncher {
             JOptionPane.showMessageDialog(frame,
                 t("Zamknij Bitwig Studio i okno Patchbay, a potem spróbuj ponownie.",
                   "Quit Bitwig Studio and the Patchbay window, then try again."),
-                "Patchbay Launcher", JOptionPane.WARNING_MESSAGE);
+                "Patchbay Xtended", JOptionPane.WARNING_MESSAGE);
             return;
         }
         Release release = releases.stream().filter(r -> r.version().equals(cur)).findFirst().orElse(null);
         if (release == null) {
             JOptionPane.showMessageDialog(frame, t("Nie udało się znaleźć wersji ", "Couldn't find version ") + cur
                 + t(" na GitHubie. Sprawdź połączenie i kliknij Odśwież.", " on GitHub. Check the connection and click Refresh."),
-                "Patchbay Launcher", JOptionPane.WARNING_MESSAGE);
+                "Patchbay Xtended", JOptionPane.WARNING_MESSAGE);
             return;
         }
         setBusy(true, "");
@@ -1445,7 +1449,7 @@ public final class PatchbayLauncher {
             } catch (Exception ex) {
                 SwingUtilities.invokeLater(() -> {
                     setBusy(false, "");
-                    JOptionPane.showMessageDialog(frame, String.valueOf(ex.getMessage()), "Patchbay Launcher", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(frame, String.valueOf(ex.getMessage()), "Patchbay Xtended", JOptionPane.ERROR_MESSAGE);
                 });
             } finally {
                 try {
@@ -1465,7 +1469,7 @@ public final class PatchbayLauncher {
             JOptionPane.showMessageDialog(frame,
                 t("Zamknij Bitwig Studio i okno Patchbay, a potem spróbuj ponownie.",
                   "Quit Bitwig Studio and the Patchbay window, then try again."),
-                "Patchbay Launcher", JOptionPane.WARNING_MESSAGE);
+                "Patchbay Xtended", JOptionPane.WARNING_MESSAGE);
             return;
         }
         Release release = releases.stream().filter(r -> r.version().equals(sel)).findFirst().orElse(null);
@@ -1498,7 +1502,7 @@ public final class PatchbayLauncher {
                 SwingUtilities.invokeLater(() -> {
                     setBusy(false, "");
                     refreshLocal();
-                    JOptionPane.showMessageDialog(frame, String.valueOf(ex.getMessage()), "Patchbay Launcher", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(frame, String.valueOf(ex.getMessage()), "Patchbay Xtended", JOptionPane.ERROR_MESSAGE);
                 });
             }
         }, "install").start();
@@ -1569,12 +1573,12 @@ public final class PatchbayLauncher {
         fillLauncherPage();
         if (!SelfUpdate.newer(r)) return;
         launcherLink.setText(t("Nowa wersja ", "New version ") + r.version());
-        launcherLink.getAccessibleContext().setAccessibleName(t("Nowa wersja Patchbay Launcher: ", "New Patchbay Launcher version: ") + r.version());
+        launcherLink.getAccessibleContext().setAccessibleName(t("Nowa wersja Patchbay Xtended: ", "New Patchbay Xtended version: ") + r.version());
         launcherLink.setVisible(true);
         launcherLink.getParent().revalidate();
         if (!r.version().equals(I18n.setting("launcherNotified"))) {
             I18n.remember("launcherNotified", r.version());
-            notifyUser(t("Dostępna jest nowa wersja Patchbay Launcher: ", "A new Patchbay Launcher version is available: ") + r.version());
+            notifyUser(t("Dostępna jest nowa wersja Patchbay Xtended: ", "A new Patchbay Xtended version is available: ") + r.version());
         }
     }
 
@@ -1597,8 +1601,8 @@ public final class PatchbayLauncher {
         if (launcherUpdating) return;
         SelfUpdate.Release r = launcherLatest;
         boolean newer = SelfUpdate.newer(r);
-        JLabel state = newer ? Theme.label(VERSION + " · " + t("dostępna jest nowa wersja ", "a new version is available: ") + r.version(), Theme.mono(12f), Theme.ACCENT)
-            : Theme.label(VERSION + " · " + (r != null ? t("masz najnowszą wersję", "you have the newest version")
+        JLabel state = newer ? Theme.label(VERSIONS + " · " + t("dostępna jest nowa wersja ", "a new version is available: ") + r.version(), Theme.mono(12f), Theme.ACCENT)
+            : Theme.label(VERSIONS + " · " + (r != null ? t("masz najnowszą wersję", "you have the newest version")
                 : t("nie udało się sprawdzić, czy jest nowa wersja", "couldn't check for a new version")), Theme.mono(12f), Theme.MUTED);
 
         JButton page = Theme.button(t("Strona wydania", "Release page"), "secondary");
@@ -1615,8 +1619,8 @@ public final class PatchbayLauncher {
 
         JPanel notes = new JPanel(new BorderLayout());
         notes.setOpaque(false);
-        notes.add(whatsNew(r != null && (newer || r.version().equals(VERSION)) ? r.notes() : null), BorderLayout.CENTER);
-        JPanel left = section(Theme.label(t("Co nowego w ", "What's new in ") + (newer ? r.version() : VERSION), Theme.bold(13f), Theme.TEXT), null, notes);
+        notes.add(whatsNew(r != null && (newer || r.version().equals(XTENDED)) ? r.notes() : null), BorderLayout.CENTER);
+        JPanel left = section(Theme.label(t("Co nowego w ", "What's new in ") + (newer ? r.version() : XTENDED), Theme.bold(13f), Theme.TEXT), null, notes);
 
         JTextArea info = new JTextArea("…");
         info.setFont(Theme.mono(11f));
@@ -1654,7 +1658,7 @@ public final class PatchbayLauncher {
         body.add(left);
         body.add(rightTop);
         launcherPage.removeAll();
-        launcherPage.add(Theme.page("Patchbay Launcher", state, actions, body, status, null), BorderLayout.CENTER);
+        launcherPage.add(Theme.page("Patchbay Xtended", state, actions, body, status, null), BorderLayout.CENTER);
         launcherPage.revalidate();
         launcherPage.repaint();
     }
@@ -1666,10 +1670,10 @@ public final class PatchbayLauncher {
         Object[] choice = { t("Strona wydania", "Release page"), "OK" };
         int pick = JOptionPane.showOptionDialog(frame, Theme.message(
             t("Nie udało się zainstalować nowej wersji Launchera, więc działa dalej ta sama (", "The new launcher version couldn't be put in place, so this one is still running (")
-            + VERSION + t("). Pobierz nową wersję ze strony wydania i zastąp nią folder Launchera; ustawienia, Patchbay i mody zostaną.",
+            + XTENDED + t("). Pobierz nową wersję ze strony wydania i zastąp nią folder Launchera; ustawienia, Patchbay i mody zostaną.",
                 "). Get the new version from the release page and replace the launcher's folder with it; settings, Patchbay and mods stay.")
             + "\n\n" + t("Szczegóły: ", "Details: ") + why),
-            "Patchbay Launcher", JOptionPane.DEFAULT_OPTION, JOptionPane.WARNING_MESSAGE, null, choice, choice[0]);
+            "Patchbay Xtended", JOptionPane.DEFAULT_OPTION, JOptionPane.WARNING_MESSAGE, null, choice, choice[0]);
         if (pick == 0) Platform.open(PROJECT + "/releases/latest");
     }
 
@@ -1678,7 +1682,7 @@ public final class PatchbayLauncher {
         try (InputStream in = PatchbayLauncher.class.getResourceAsStream("/CHANGELOG.md")) {
             if (in == null) return null;
             String text = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-            int from = text.indexOf("\n## " + VERSION + "\n");
+            int from = text.indexOf("\n## Xtended " + XTENDED + "\n");
             if (from < 0) return null;
             from = text.indexOf('\n', from + 1) + 1;
             int to = text.indexOf("\n## ", from);
@@ -1732,7 +1736,7 @@ public final class PatchbayLauncher {
                     launcherUpdating = false;
                     update.setEnabled(true);
                     status.setText(" ");
-                    JOptionPane.showMessageDialog(frame, String.valueOf(ex.getMessage()), "Patchbay Launcher", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(frame, String.valueOf(ex.getMessage()), "Patchbay Xtended", JOptionPane.ERROR_MESSAGE);
                 });
             }
         }, "launcher-self-update").start();
@@ -1741,7 +1745,7 @@ public final class PatchbayLauncher {
     private void start() {
         if (patchbayRunning()) {
             JOptionPane.showMessageDialog(frame, t("Patchbay jest już uruchomiony.", "Patchbay is already running."),
-                "Patchbay Launcher", JOptionPane.INFORMATION_MESSAGE);
+                "Patchbay Xtended", JOptionPane.INFORMATION_MESSAGE);
             return;
         }
         setBusy(true, t("Sprawdzanie wersji Bitwiga…", "Checking the Bitwig version…"));
@@ -1769,7 +1773,7 @@ public final class PatchbayLauncher {
                 "Patchbay won't start with this Bitwig (it stops with \"exit code 1\"). Check the Patchbay section for a newer version, or install a supported Bitwig version.")
             + "</p></body></html>";
         String cancel = t("Anuluj", "Cancel"), anyway = t("Uruchom mimo to", "Start anyway");
-        int pick = JOptionPane.showOptionDialog(frame, message, "Patchbay Launcher", JOptionPane.DEFAULT_OPTION, JOptionPane.WARNING_MESSAGE,
+        int pick = JOptionPane.showOptionDialog(frame, message, "Patchbay Xtended", JOptionPane.DEFAULT_OPTION, JOptionPane.WARNING_MESSAGE,
             null, new String[] { anyway, cancel }, cancel);
         return pick == 0;
     }
@@ -1782,14 +1786,14 @@ public final class PatchbayLauncher {
             quit.setRepeats(false);
             quit.start();
         } catch (IOException ex) {
-            JOptionPane.showMessageDialog(frame, String.valueOf(ex.getMessage()), "Patchbay Launcher", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(frame, String.valueOf(ex.getMessage()), "Patchbay Xtended", JOptionPane.ERROR_MESSAGE);
         }
     }
 
     public static void main(String[] args) throws Exception {
         if (args.length > 0 && args[0].equals("--selftest")) { SelfTest.run(args); return; }
         if (Platform.MAC) {
-            System.setProperty("apple.awt.application.name", "Patchbay Launcher");
+            System.setProperty("apple.awt.application.name", "Patchbay Xtended");
             System.setProperty("apple.awt.application.appearance", Theme.lightChosen() ? "NSAppearanceNameAqua" : "NSAppearanceNameDarkAqua");
         }
         try {
@@ -1817,7 +1821,7 @@ public final class PatchbayLauncher {
         try {
             info = SystemInfo.text();
         } catch (Throwable unknown) {
-            info = "Patchbay Launcher " + VERSION + "\nSystem: " + System.getProperty("os.name") + " " + System.getProperty("os.version")
+            info = "Patchbay Xtended " + VERSIONS + "\nSystem: " + System.getProperty("os.name") + " " + System.getProperty("os.version")
                 + " (" + System.getProperty("os.arch") + ")\nJava: " + System.getProperty("java.version");
         }
         return info + "\nJava home: " + System.getProperty("java.home") + "\n\n" + trace;
@@ -1840,11 +1844,11 @@ public final class PatchbayLauncher {
         if (GraphicsEnvironment.isHeadless()) { System.exit(1); return; }
         String copy = t("Skopiuj szczegóły", "Copy the details"), folder = t("Pokaż folder z logami", "Show the log folder"), close = t("Zamknij", "Close");
         String first = t.toString();
-        String message = t("Patchbay Launcher nie mógł się uruchomić.", "Patchbay Launcher couldn't start.") + "\n\n"
+        String message = t("Patchbay Xtended nie mógł się uruchomić.", "Patchbay Xtended couldn't start.") + "\n\n"
             + (first.length() > 300 ? first.substring(0, 300) + "…" : first) + "\n\n"
             + t("Szczegóły są w pliku: ", "The details are in the file: ") + log;
         while (true) {
-            int pick = JOptionPane.showOptionDialog(null, message, "Patchbay Launcher", JOptionPane.DEFAULT_OPTION, JOptionPane.ERROR_MESSAGE,
+            int pick = JOptionPane.showOptionDialog(null, message, "Patchbay Xtended", JOptionPane.DEFAULT_OPTION, JOptionPane.ERROR_MESSAGE,
                 null, new String[] { copy, folder, close }, close);
             if (pick == 0) Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new java.awt.datatransfer.StringSelection(text), null);
             else if (pick == 1) Platform.open(log.getParent().toString());
@@ -1912,8 +1916,8 @@ public final class PatchbayLauncher {
             check("x\nA\"".equals(Mods.Json.text(Mods.Json.object(Mods.Json.array(Mods.Json.object(parsed).get("a")).get(2)), "b")), "JSON parser reads nesting and escapes");
             check(Mods.ASSET.matcher("pre-5-style-side-browser-0.2.0-dev.1.zip").matches(), "asset pattern: id with a digit");
             check(!Mods.ASSET.matcher("all-mods-2026-11-15.zip").matches() && !Mods.ASSET.matcher("SHA256SUMS.txt").matches(), "asset pattern: bundles and sums skipped");
-            check(Platform.dockEntry(Path.of("/Applications/Patchbay Launcher.app")).contains("<string>/Applications/Patchbay Launcher.app</string>"), "Dock entry holds the app's path");
-            check(Platform.inApplications(Path.of("/Applications/Patchbay Launcher.app")) && !Platform.inApplications(Path.of("/Volumes/External/x/Patchbay Launcher.app")), "Dock offered only from Applications");
+            check(Platform.dockEntry(Path.of("/Applications/Patchbay Xtended.app")).contains("<string>/Applications/Patchbay Xtended.app</string>"), "Dock entry holds the app's path");
+            check(Platform.inApplications(Path.of("/Applications/Patchbay Xtended.app")) && !Platform.inApplications(Path.of("/Volumes/External/x/Patchbay Xtended.app")), "Dock offered only from Applications");
             check("6.1.4".equals(Platform.cleanVersion("6.1.4.0")) && "6.1.7".equals(Platform.cleanVersion(" 6.1.7 (Build 123)")) && Platform.cleanVersion("n/a") == null, "Bitwig version read from Windows and macOS forms");
             check(Platform.releasePattern().equals("BML-*-" + (Platform.WINDOWS ? "windows" : Platform.LINUX ? "linux" : "macos") + ".zip"), "release file for this system: " + Platform.releasePattern());
             if (Platform.LINUX) {
@@ -2106,7 +2110,7 @@ public final class PatchbayLauncher {
             check(Mods.matches("", "Arranger: Add Automation Points", "add-automation-points") && Mods.matches("  ARR  points ", "Arranger: Add Automation Points", "x")
                 && Mods.matches("automation-points", "Arranger", "add-automation-points") && !Mods.matches("piano", "Arranger: Add Automation Points", "add-automation-points")
                 && Mods.matches("shaboo", "Arranger: Add Automation Points", "add-automation-points", "shaboogen"), "Search finds mods by every typed word, in the name, the id or the author");
-            check(failureText(new IllegalStateException("boom")).startsWith("Patchbay Launcher " + VERSION) && failureText(new IllegalStateException("boom")).contains("IllegalStateException: boom"), "a start failure is described with the versions and Java's account");
+            check(failureText(new IllegalStateException("boom")).startsWith("Patchbay Xtended " + VERSIONS) && failureText(new IllegalStateException("boom")).contains("IllegalStateException: boom"), "a start failure is described with the versions and Java's account");
             Map<String, Color> parsed = Themes.colours("// c\nGrey 0: #101010\nAccent (default): #ff6a1a80\nShort: #abc\nBad: #12\nNot a colour\n");
             check(parsed.size() == 3 && parsed.get("Grey 0").equals(new Color(0x101010)) && parsed.get("Accent (default)").getAlpha() == 0x80 && parsed.get("Short").equals(new Color(0xAABBCC)), "a theme's colours are read by name");
             check(Themes.drawnPreview(six) != null && Themes.drawnPreview(six).getWidth() == 560 && Themes.drawnPreview("hello") == null
@@ -2229,25 +2233,25 @@ public final class PatchbayLauncher {
         }
 
         static void selfUpdateTest() throws Exception {
-            String json = "{\"tag_name\":\"v9.9.9\",\"html_url\":\"https://github.com/arius77R/patchbay-launcher/releases/tag/v9.9.9\",\"assets\":["
-                + "{\"name\":\"Patchbay-Launcher-9.9.9-macos.dmg\",\"browser_download_url\":\"https://x/Patchbay-Launcher-9.9.9-macos.dmg\"},"
-                + "{\"name\":\"Patchbay-Launcher-9.9.9-macos.zip\",\"browser_download_url\":\"https://x/Patchbay-Launcher-9.9.9-macos.zip\",\"digest\":\"sha256:AB12\"},"
-                + "{\"name\":\"Patchbay-Launcher-9.9.9-windows.zip\",\"browser_download_url\":\"https://x/Patchbay-Launcher-9.9.9-windows.zip\"},"
-                + "{\"name\":\"Patchbay-Launcher-9.9.9-linux.tar.gz\",\"browser_download_url\":\"https://x/Patchbay-Launcher-9.9.9-linux.tar.gz\"},"
+            String json = "{\"tag_name\":\"v9.9.9\",\"html_url\":\"https://github.com/asanielofficial/patchbay-launcher/releases/tag/v9.9.9\",\"assets\":["
+                + "{\"name\":\"Patchbay-Xtended-9.9.9-macos.dmg\",\"browser_download_url\":\"https://x/Patchbay-Xtended-9.9.9-macos.dmg\"},"
+                + "{\"name\":\"Patchbay-Xtended-9.9.9-macos.zip\",\"browser_download_url\":\"https://x/Patchbay-Xtended-9.9.9-macos.zip\",\"digest\":\"sha256:AB12\"},"
+                + "{\"name\":\"Patchbay-Xtended-9.9.9-windows.zip\",\"browser_download_url\":\"https://x/Patchbay-Xtended-9.9.9-windows.zip\"},"
+                + "{\"name\":\"Patchbay-Xtended-9.9.9-linux.tar.gz\",\"browser_download_url\":\"https://x/Patchbay-Xtended-9.9.9-linux.tar.gz\"},"
                 + "{\"name\":\"SHA256SUMS.txt\",\"browser_download_url\":\"https://x/SHA256SUMS.txt\"}]}";
             SelfUpdate.Release r = SelfUpdate.parse(json);
             check(r != null && r.version().equals("9.9.9") && r.url().endsWith(SelfUpdate.assetSuffix()), "launcher release: this system's package " + (r == null ? null : r.url()));
             check(!Platform.MAC || "ab12".equals(r.sha256()), "launcher release: SHA-256 from GitHub's digest");
-            check(SelfUpdate.newer(r) && !SelfUpdate.newer(new SelfUpdate.Release(VERSION, null, "x", null, null)), "a newer launcher is offered, the same one is not");
+            check(SelfUpdate.newer(r) && !SelfUpdate.newer(new SelfUpdate.Release(XTENDED, null, "x", null, null)), "a newer launcher is offered, the same one is not");
             Path tmp = Files.createTempDirectory("su");
             Path root;
             if (Platform.MAC) {
-                root = tmp.resolve("Patchbay Launcher.app");
+                root = tmp.resolve("Patchbay Xtended.app");
                 Files.createDirectories(root.resolve("Contents/Resources"));
             } else {
                 root = tmp.resolve(SelfUpdate.packageRoot());
                 Files.createDirectories(root.resolve("app"));
-                Files.writeString(root.resolve(Platform.WINDOWS ? "Patchbay Launcher.exe" : "patchbay-launcher"), "");
+                Files.writeString(root.resolve(Platform.WINDOWS ? "Patchbay Xtended.exe" : "patchbay-xtended"), "");
             }
             Path jar = SelfUpdate.jarIn(root);
             Files.writeString(jar, "");

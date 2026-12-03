@@ -602,7 +602,7 @@ public final class Theme {
                 ClassicLook.titleBar(g2, 3, 3, w - 6, 22);
                 g2.setFont(bold(13f));
                 g2.setColor(ClassicLook.c("titleText"));
-                g2.drawString("Patchbay Launcher", 9, 19);
+                g2.drawString("Patchbay Xtended", 9, 19);
                 g2.setColor(ClassicLook.c("window"));
                 g2.fillRect(10, 32, w - 20, 68);
                 ClassicLook.edge(g2, 10, 32, w - 20, 68, true);
